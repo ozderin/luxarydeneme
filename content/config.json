@@ -51,5 +51,17 @@
     "transferPerPerson": 10,
     "alcoholPerPerson": 15,
     "tablePerTable": 15
+  },
+  "nye": {
+    "date": "2026-12-31",
+    "depositPct": 30,
+    "boarding": "19:30",
+    "departure": "21:00",
+    "return": "01:30–02:00",
+    "tiers": {
+      "standard": { "earlyAdult": 130, "earlyChild": 110, "normalAdult": 165, "normalChild": 140, "closed": false },
+      "private":  { "earlyAdult": 155, "earlyChild": 135, "normalAdult": 195, "normalChild": 170, "closed": false },
+      "vip":      { "earlyAdult": 180, "earlyChild": 160, "normalAdult": 225, "normalChild": 200, "closed": false }
+    }
   }
 }

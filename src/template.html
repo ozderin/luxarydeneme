@@ -769,6 +769,59 @@
   .wiz-view-link{display:inline-flex;align-items:center;gap:6px;font-size:9px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);margin-top:12px;border:0;background:0;padding:0;cursor:pointer}
   .wiz-view-link:hover{color:var(--gold-bright)}
 
+  /* New Year's Eve gala mode (date = config.nye.date) */
+  .wiz-nye-hero{position:relative;border:1px solid var(--gold);background:linear-gradient(180deg,rgba(201,169,97,.1),rgba(15,15,21,.6));box-shadow:0 0 0 1px rgba(201,169,97,.25) inset;padding:18px 18px 16px;display:flex;flex-direction:column;gap:5px;animation:wizFade .3s ease}
+  .wiz-nye-hero .rb{font-size:8px;letter-spacing:.42em;text-transform:uppercase;color:var(--gold-bright);font-family:var(--sans);font-weight:600}
+  .wiz-nye-hero .nm{font-family:var(--serif);font-size:22px;font-weight:600;color:var(--ink);text-transform:uppercase;letter-spacing:.01em;line-height:1.05}
+  .wiz-nye-hero .dt{font-family:var(--script);font-size:22px;color:var(--gold-bright);line-height:1;margin-top:-2px}
+  .wiz-nye-hero .pr{display:flex;align-items:baseline;gap:8px;margin-top:6px;flex-wrap:wrap}
+  .wiz-nye-hero .pr .now{font-size:8px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-soft);line-height:1}
+  .wiz-nye-hero .pr .now b{font-family:var(--serif);font-size:24px;font-weight:600;color:var(--gold);letter-spacing:0;margin:0 2px}
+  .wiz-nye-hero .pr .strike{font-family:var(--serif);font-size:13px;color:var(--ink-soft);text-decoration:line-through;text-decoration-color:rgba(201,169,97,.45)}
+  .wiz-nye-hero .pr .per{font-size:8px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-soft)}
+  .wiz-nye-hero .ds{font-size:11px;color:var(--ink-muted);line-height:1.55;margin-top:4px}
+  .wiz-nye-hero .tm{font-size:10px;color:var(--ink);line-height:1.5;letter-spacing:.02em}
+  .wiz-nye-hero .lim{font-size:10px;color:var(--gold);line-height:1.5;margin-top:2px}
+  .wiz-nye-hero.out .pr{display:none}
+  .wiz-nye-hero.out .lim{color:#e89c9a}
+  .wiz-nye-note{font-size:11px;color:var(--gold-bright);line-height:1.5;margin-top:8px;font-family:var(--sans)}
+  .wiz-cal-day.nye:not(.sel):not(.past){color:var(--gold-bright);font-weight:600;box-shadow:0 0 0 1px var(--gold) inset}
+  .wiz-nye-tiers{display:flex;flex-direction:column;gap:8px}
+  .wiz-nye-tier{display:grid;grid-template-columns:1fr auto;gap:2px 14px;align-items:center;text-align:left;width:100%;border:1px solid var(--line-soft);background:linear-gradient(180deg,rgba(201,169,97,.02),rgba(15,15,21,.55));padding:13px 16px;cursor:pointer;transition:border-color .25s,background .25s}
+  .wiz-nye-tier:hover{border-color:rgba(201,169,97,.55)}
+  .wiz-nye-tier.sel{border-color:var(--gold);background:linear-gradient(180deg,rgba(201,169,97,.08),rgba(15,15,21,.55));box-shadow:0 0 0 1px rgba(201,169,97,.35) inset}
+  .wiz-nye-tier .nm{grid-column:1;font-family:var(--serif);font-size:17px;font-weight:600;color:var(--ink);text-transform:uppercase;letter-spacing:.01em;line-height:1.1}
+  .wiz-nye-tier .sub{grid-column:1;font-size:10px;color:var(--ink-muted);line-height:1.45}
+  .wiz-nye-tier .pr{grid-column:2;grid-row:1 / span 2;display:flex;flex-direction:column;align-items:flex-end;line-height:1;gap:5px}
+  .wiz-nye-tier .pr .now{font-family:var(--serif);font-size:22px;font-weight:600;color:var(--gold)}
+  .wiz-nye-tier .pr .strike{font-family:var(--serif);font-size:12px;color:var(--ink-soft);text-decoration:line-through;text-decoration-color:rgba(201,169,97,.45)}
+  .wiz-nye-tier .pr .per{font-size:7px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-soft)}
+  .wiz-nye-tier .pr .out{font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:#e89c9a;text-align:right;max-width:150px;line-height:1.4}
+  .wiz-nye-tier.closed{opacity:.55;border-style:dashed;cursor:not-allowed}
+  .wiz-nye-tier.closed:hover{border-color:var(--line-soft)}
+  .wiz-nye-tier.closed .nm{text-decoration:line-through;text-decoration-color:rgba(201,169,97,.45)}
+  .wiz-nye-tiers.warn .wiz-nye-tier:not(.closed){border-color:#d77a78}
+  .wiz-nye-pays{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .wiz-nye-pay{display:flex;flex-direction:column;gap:5px;text-align:left;border:1px solid var(--line-soft);background:transparent;padding:13px 14px;cursor:pointer;transition:border-color .25s,background .25s}
+  .wiz-nye-pay:hover{border-color:rgba(201,169,97,.55)}
+  .wiz-nye-pay.sel{border-color:var(--gold);background:rgba(201,169,97,.08);box-shadow:0 0 0 1px rgba(201,169,97,.35) inset}
+  .wiz-nye-pay .nm{font-family:var(--serif);font-size:15px;font-weight:600;color:var(--ink);line-height:1.2}
+  .wiz-nye-pay .off{align-self:flex-start;background:var(--gold);color:var(--bg);font-size:8px;letter-spacing:.2em;text-transform:uppercase;padding:3px 8px;font-weight:600;font-family:var(--sans)}
+  .wiz-nye-pay .amt{font-family:var(--serif);font-size:15px;color:var(--gold);font-weight:600;line-height:1.2}
+  .wiz-nye-pay .amt .strike{font-size:12px;color:var(--ink-soft);text-decoration:line-through;font-weight:400;margin-left:6px}
+  .wiz-nye-pay .amt .per{font-family:var(--sans);font-size:8px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-soft);font-weight:500;margin-left:4px}
+  .wiz-nye-pay .ds{font-size:10px;color:var(--ink-muted);line-height:1.5}
+  .wiz-nye-tag{color:var(--gold);font-weight:600;font-size:10px;font-family:var(--sans);letter-spacing:.2em;text-transform:uppercase}
+  .wiz-nye-plan{margin-top:14px;padding:12px 14px;border:1px dashed rgba(201,169,97,.5);background:rgba(201,169,97,.04);display:flex;flex-direction:column;gap:6px}
+  .wiz-nye-plan .row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:12px;color:var(--ink-muted);font-family:var(--sans)}
+  .wiz-nye-plan .row b{font-family:var(--serif);font-size:17px;color:var(--gold);font-weight:600;white-space:nowrap}
+  .wiz-nye-plan .row.req{color:var(--gold-bright);font-weight:500}
+  .wiz-nye-plan .note{font-size:10px;color:var(--ink-soft);line-height:1.5}
+  @media(max-width:680px){
+    .wiz-nye-pays{grid-template-columns:1fr}
+    .wiz-nye-hero .nm{font-size:20px}
+  }
+
   /* date + inputs */
   .wiz-input{width:100%;background:transparent;border:0;border-bottom:1px solid var(--line-soft);padding:10px 0;font-family:var(--sans);font-size:14px;color:var(--ink);transition:border-color .25s;font-weight:400}
 
@@ -2568,7 +2621,7 @@
       <div class="wiz-progress" id="wizProgress">
         <div class="wiz-node active" data-n="1"><div class="wiz-dot">1</div><div class="wiz-lbl">{{wizard.stepLabel1}}</div></div>
         <div class="wiz-bar"></div>
-        <div class="wiz-node" data-n="2"><div class="wiz-dot">2</div><div class="wiz-lbl">{{wizard.stepLabel2}}</div></div>
+        <div class="wiz-node" data-n="2"><div class="wiz-dot">2</div><div class="wiz-lbl" id="wizStepLbl2">{{wizard.stepLabel2}}</div></div>
         <div class="wiz-bar"></div>
         <div class="wiz-node" data-n="3"><div class="wiz-dot">3</div><div class="wiz-lbl">{{wizard.stepLabel3}}</div></div>
         <div class="wiz-bar"></div>
@@ -2584,23 +2637,27 @@
         <div class="wiz-section">
           <span class="wiz-label">{{wizard.sec1PackageLabel}}</span>
           <p id="wizPkgWarn" class="wiz-warn">{{wizard.sec1PkgWarn}}</p>
-          <div class="wiz-pkgs">
-            <button type="button" class="wiz-pkg" data-pkg="standard">
-              <span class="nm">{{wizard.sec1StandardName}} <span class="nm-sub">{{wizard.sec1MenuSub}}</span></span>
-              <span class="pr"><span class="strike">€38</span><span class="now">€25</span><span class="per">{{wizard.sec1PerPerson}}</span></span>
-              <span class="ds">{{wizard.sec1StandardDesc}}</span>
-            </button>
-            <button type="button" class="wiz-pkg" data-pkg="vip">
-              <span class="badge">{{wizard.sec1VipBadge}}</span>
-              <span class="nm">{{wizard.sec1VipName}} <span class="nm-sub">{{wizard.sec1MenuSub}}</span></span>
-              <span class="pr"><span class="strike">€100</span><span class="now">€50</span><span class="per">{{wizard.sec1PerPerson}}</span></span>
-              <span class="ds">{{wizard.sec1VipDesc}}</span>
-            </button>
+          <div id="wizPkgRegular">
+            <div class="wiz-pkgs">
+              <button type="button" class="wiz-pkg" data-pkg="standard">
+                <span class="nm">{{wizard.sec1StandardName}} <span class="nm-sub">{{wizard.sec1MenuSub}}</span></span>
+                <span class="pr"><span class="strike">€38</span><span class="now">€25</span><span class="per">{{wizard.sec1PerPerson}}</span></span>
+                <span class="ds">{{wizard.sec1StandardDesc}}</span>
+              </button>
+              <button type="button" class="wiz-pkg" data-pkg="vip">
+                <span class="badge">{{wizard.sec1VipBadge}}</span>
+                <span class="nm">{{wizard.sec1VipName}} <span class="nm-sub">{{wizard.sec1MenuSub}}</span></span>
+                <span class="pr"><span class="strike">€100</span><span class="now">€50</span><span class="per">{{wizard.sec1PerPerson}}</span></span>
+                <span class="ds">{{wizard.sec1VipDesc}}</span>
+              </button>
+            </div>
+            <a class="wiz-view-link" href="#m-packages">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+              {{wizard.sec1CompareMenus}}
+            </a>
           </div>
-          <a class="wiz-view-link" href="#m-packages">
-            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
-            {{wizard.sec1CompareMenus}}
-          </a>
+          <!-- New Year's Eve gala card — replaces the evening packages when the gala date is picked (filled by JS) -->
+          <div class="wiz-nye-hero" id="wizNyeHero" style="display:none"></div>
         </div>
 
         <div class="wiz-section">
@@ -2614,6 +2671,7 @@
             <input type="hidden" id="wizDate" value="">
             <div class="wiz-cal-pop" id="wizCalPop" role="dialog" aria-label="{{wizard.calendarAria}}" style="display:none"></div>
           </div>
+          <p class="wiz-nye-note" id="wizNyeDateNote" style="display:none">✦ {{wizard.nye.dateNote}}</p>
         </div>
 
         <div class="wiz-section">
@@ -2621,7 +2679,7 @@
           <p id="wizAdultsWarn" class="wiz-warn">{{wizard.sec1AdultsWarn}}</p>
           <div class="wiz-counters">
             <div class="wiz-counter">
-              <div class="lab">{{wizard.sec1AdultsLab}} <span class="age">{{wizard.sec1AdultsAge}}</span></div>
+              <div class="lab">{{wizard.sec1AdultsLab}} <span class="age" id="wizAdultsAge">{{wizard.sec1AdultsAge}}</span></div>
               <div class="cap">{{wizard.sec1AdultsCap}}</div>
               <div class="ctrl">
                 <button type="button" data-counter="adults" data-delta="-1" aria-label="{{wizard.sec1DecAdults}}">−</button>
@@ -2630,8 +2688,8 @@
               </div>
             </div>
             <div class="wiz-counter">
-              <div class="lab">{{wizard.sec1KidsLab}} <span class="age">{{wizard.sec1KidsAge}}</span></div>
-              <div class="cap">{{wizard.sec1KidsCap}}</div>
+              <div class="lab">{{wizard.sec1KidsLab}} <span class="age" id="wizKidsAge">{{wizard.sec1KidsAge}}</span></div>
+              <div class="cap" id="wizKidsCap">{{wizard.sec1KidsCap}}</div>
               <div class="ctrl">
                 <button type="button" data-counter="kids" data-delta="-1" aria-label="{{wizard.sec1DecKids}}">−</button>
                 <span class="val" id="wizKids">0</span>
@@ -2653,6 +2711,7 @@
 
       <!-- STEP 2 — Drinks, Transfer & Optional Add-on -->
       <div class="wiz-step" data-step="2">
+        <div id="wizStep2Regular">
         <div class="wiz-section">
           <span class="wiz-label">{{wizard.sec2DrinksTransferLabel}}</span>
           <p class="wiz-hint" style="margin-top:0;margin-bottom:10px">{{wizard.sec2BothRequired}}</p>
@@ -2709,6 +2768,42 @@
             <div class="tgl-row">
               <button type="button" class="wiz-extra-btn sel" data-extra="romantic" data-val="0">{{wizard.sec2BtnNo}}</button>
               <button type="button" class="wiz-extra-btn" data-extra="romantic" data-val="1">{{wizard.sec2BtnYes}}</button>
+            </div>
+          </div>
+        </div>
+        </div><!-- /#wizStep2Regular -->
+
+        <!-- New Year's Eve gala: table tier + booking type; open bar and transfer are included (cards filled by JS) -->
+        <div id="wizStep2Nye" style="display:none">
+          <div class="wiz-section">
+            <span class="wiz-label">{{wizard.nye.tableLabel}}</span>
+            <p id="wizNyeTierWarn" class="wiz-warn" style="margin:0 0 8px">{{wizard.nye.tableWarn}}</p>
+            <div class="wiz-nye-tiers" id="wizNyeTiers"></div>
+          </div>
+
+          <div class="wiz-section">
+            <span class="wiz-label">{{wizard.nye.payLabel}}</span>
+            <div class="wiz-nye-pays" id="wizNyePays"></div>
+          </div>
+
+          <div class="wiz-section">
+            <span class="wiz-label">{{wizard.sec2DrinksTransferLabel}}</span>
+            <div class="wiz-extra">
+              <div class="info">
+                <div class="nm">{{wizard.nye.openBarName}} <span class="wiz-nye-tag">{{wizard.nye.includedTag}}</span></div>
+                <div class="ds">{{wizard.nye.openBarDesc}}</div>
+              </div>
+            </div>
+            <div class="wiz-extra">
+              <div class="info">
+                <div class="nm">{{wizard.nye.transferName}} <span class="wiz-nye-tag">{{wizard.nye.includedTag}}</span></div>
+                <div class="ds">{{wizard.nye.transferDesc}}</div>
+                <p id="wizNyeTransferWarn" class="wiz-warn">{{wizard.sec2TransferWarn}}</p>
+              </div>
+              <div class="tgl-row">
+                <button type="button" class="wiz-extra-btn" data-extra="transfer" data-val="0">{{wizard.sec2BtnPier}}</button>
+                <button type="button" class="wiz-extra-btn" data-extra="transfer" data-val="1">{{wizard.nye.transferYes}}</button>
+              </div>
             </div>
           </div>
         </div>
@@ -2810,11 +2905,14 @@
 
             <div class="wiz-price-lines" id="wizPriceLines"></div>
 
-            <div class="wiz-card-price">
+            <div class="wiz-card-price" id="wizCardPrice">
               <span class="strike" id="wizCardWas">€0</span>
               <span class="now" id="wizCardNow">€0</span>
-              <span class="save">{{wizard.sec4Saved}}</span>
+              <span class="save" id="wizCardSave">{{wizard.sec4Saved}}</span>
             </div>
+
+            <!-- New Year's Eve gala: deposit / balance plan (filled by JS) -->
+            <div class="wiz-nye-plan" id="wizNyePlan" style="display:none"></div>
           </div>
           <div class="wiz-card-total">
             <span class="lab">{{wizard.sec4Total}}</span>
@@ -2822,10 +2920,16 @@
           </div>
         </div>
 
-        <div class="wiz-trust">
+        <div class="wiz-trust" id="wizTrustRegular">
           <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>{{wizard.sec4TrustCancellation}}</span>
           <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>{{wizard.sec4TrustNoPrepay}}</span>
           <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>{{wizard.sec4TrustOnBoard}}</span>
+        </div>
+        <!-- Gala night: the evening-cruise promises (free cancellation, no prepayment) do not apply -->
+        <div class="wiz-trust" id="wizTrustNye" style="display:none">
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg><span id="wizNyeTrust1">{{wizard.nye.trustDeposit}}</span></span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>{{wizard.nye.trustTransfer}}</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>{{wizard.nye.trustOpenBar}}</span>
         </div>
       </div>
 
@@ -3038,18 +3142,206 @@ document.querySelectorAll('.flow-stage-next').forEach(btn => {
     {{/each}}
   ];
 
+  /* New Year's Eve gala — one night only, with its own table tiers and prices.
+     Everything comes from config.nye; picking NYE.date in the calendar switches
+     the wizard into gala mode (no evening packages, alcohol or romantic add-ons). */
+  const NYE = {
+    date: '{{config.nye.date}}',
+    depositPct: {{config.nye.depositPct}},
+    order: ['standard', 'private', 'vip'],
+    tiers: {
+      standard: { ea:{{config.nye.tiers.standard.earlyAdult}}, ec:{{config.nye.tiers.standard.earlyChild}}, na:{{config.nye.tiers.standard.normalAdult}}, nc:{{config.nye.tiers.standard.normalChild}}, closed:{{config.nye.tiers.standard.closed}} },
+      private:  { ea:{{config.nye.tiers.private.earlyAdult}}, ec:{{config.nye.tiers.private.earlyChild}}, na:{{config.nye.tiers.private.normalAdult}}, nc:{{config.nye.tiers.private.normalChild}}, closed:{{config.nye.tiers.private.closed}} },
+      vip:      { ea:{{config.nye.tiers.vip.earlyAdult}}, ec:{{config.nye.tiers.vip.earlyChild}}, na:{{config.nye.tiers.vip.normalAdult}}, nc:{{config.nye.tiers.vip.normalChild}}, closed:{{config.nye.tiers.vip.closed}} }
+    }
+  };
+  const nyePct = s => s.replace('{pct}', NYE.depositPct);
+  const NYE_T = {
+    ribbon: `{{wizard.nye.ribbon}}`,
+    stepTable: `{{wizard.nye.stepTable}}`,
+    title: `{{wizard.nye.title}}`,
+    dateLine: `{{wizard.nye.dateLine}}`,
+    fromFmt: `{{wizard.nye.fromFmt}}`,
+    included: `{{wizard.nye.included}}`,
+    times: `{{wizard.nye.timesFmt}}`
+      .replace('{boarding}', '{{config.nye.boarding}}')
+      .replace('{departure}', '{{config.nye.departure}}')
+      .replace('{return}', '{{config.nye.return}}'),
+    limited: `{{wizard.nye.limited}}`,
+    adultsAge: `{{wizard.nye.adultsAge}}`,
+    kidsAge: `{{wizard.nye.kidsAge}}`,
+    kidsCap: `{{wizard.nye.kidsCap}}`,
+    soldOut: `{{wizard.nye.soldOut}}`,
+    vipSoldOut: `{{wizard.nye.vipSoldOut}}`,
+    allSoldOut: `{{wizard.nye.allSoldOut}}`,
+    tierName: {
+      standard: `{{wizard.nye.tierStandard}}`,
+      private: `{{wizard.nye.tierPrivate}}`,
+      vip: `{{wizard.nye.tierVip}}`
+    },
+    tierSub: {
+      standard: `{{wizard.nye.tierStandardSub}}`,
+      private: `{{wizard.nye.tierPrivateSub}}`,
+      vip: `{{wizard.nye.tierVipSub}}`
+    },
+    payEarly: nyePct(`{{wizard.nye.payEarly}}`),
+    payOff: `{{wizard.nye.payOff}}`,
+    payEarlyDesc: `{{wizard.nye.payEarlyDesc}}`,
+    payRequest: `{{wizard.nye.payRequest}}`,
+    payRequestDesc: `{{wizard.nye.payRequestDesc}}`,
+    includedTag: `{{wizard.nye.includedTag}}`,
+    transferSum: `{{wizard.nye.transferSum}}`,
+    lineChild: `{{wizard.nye.lineChild}}`,
+    lineTransfer: `{{wizard.nye.lineTransfer}}`,
+    lineOpenBar: `{{wizard.nye.lineOpenBar}}`,
+    planDeposit: nyePct(`{{wizard.nye.planDeposit}}`),
+    planBalance: `{{wizard.nye.planBalance}}`,
+    planNote: `{{wizard.nye.planNote}}`,
+    planRequest: `{{wizard.nye.planRequest}}`,
+    planRequestNote: `{{wizard.nye.planRequestNote}}`,
+    saveEarly: `{{wizard.nye.saveEarly}}`,
+    trustDeposit: `{{wizard.nye.trustDeposit}}`,
+    trustRequest: `{{wizard.nye.trustRequest}}`,
+    msgHeader: `{{wizard.nye.msgHeader}}`,
+    msgKidsRange: `{{wizard.nye.msgKidsRange}}`,
+    msgTransferLine: `{{wizard.nye.msgTransferLine}}`,
+    msgTotal: `{{wizard.nye.msgTotal}}`,
+    msgDeposit: nyePct(`{{wizard.nye.msgDeposit}}`),
+    msgRequestLine: `{{wizard.nye.msgRequestLine}}`
+  };
+
   const state = {
     step:1, pkg:null, date:'', adults:0, kids:0, babies:0,
     alcoholOpt:null, drinks:{alcohol:0}, transfer:null, romantic:0,
+    nyeTier:null, nyePay:'early',
     name:'', cc:'', phone:'', address:'', lat:null, lon:null, room:'', channel:''
   };
 
   const $ = id => document.getElementById(id);
   const all = sel => document.querySelectorAll(sel);
 
-  function fmt(v){ return '€'+v }
+  function num(v){ return Number.isInteger(v) ? String(v) : v.toFixed(2) }
+  function fmt(v){ return '€'+num(v) }
+
+  /* ---- New Year's Eve gala mode ---- */
+  const isNye = () => state.date === NYE.date;
+  const nyeOpenTiers = () => NYE.order.filter(k => !NYE.tiers[k].closed);
+  const nyeOff = t => Math.round((1 - t.ea / t.na) * 100);
+
+  function calcNyeTotal(){
+    const t = NYE.tiers[state.nyeTier];
+    const early = state.nyePay !== 'normal';
+    const ua = t ? (early ? t.ea : t.na) : 0;
+    const uc = t ? (early ? t.ec : t.nc) : 0;
+    const adultTotal = ua * state.adults;
+    const kidTotal = uc * state.kids;
+    const total = adultTotal + kidTotal;
+    const wasTotal = t ? (t.na * state.adults + t.nc * state.kids) : 0;
+    const deposit = early ? Math.round(total * NYE.depositPct) / 100 : 0;
+    const balance = Math.round((total - deposit) * 100) / 100;
+    return {
+      nye:true, early, ua, uc, adultTotal, kidTotal, deposit, balance,
+      pkgTotal:total, pkgWasTotal:wasTotal, alcoholTotal:0, transferTotal:0, romanticTotal:0,
+      total, wasTotal, pp:ua, ppWas:(t ? t.na : 0),
+      headcount: state.adults + state.kids + state.babies,
+      transferHeadcount: state.adults + state.kids
+    };
+  }
+
+  function renderNyeHero(){
+    const open = nyeOpenTiers();
+    const el = $('wizNyeHero');
+    let html = '<span class="rb">'+NYE_T.ribbon+'</span>'+
+      '<span class="nm">'+NYE_T.title+'</span>'+
+      '<span class="dt">'+NYE_T.dateLine+'</span>';
+    if (open.length){
+      const low = NYE.tiers[open.reduce((a, k) => NYE.tiers[k].ea < NYE.tiers[a].ea ? k : a, open[0])];
+      html += '<span class="pr"><span class="now">'+NYE_T.fromFmt.replace('{price}', '<b>'+fmt(low.ea)+'</b>')+'</span>'+
+        '<span class="strike">'+fmt(low.na)+'</span><span class="per">{{wizard.sec1PerPerson}}</span></span>';
+    }
+    html += '<span class="ds">'+NYE_T.included+'</span><span class="tm">'+NYE_T.times+'</span>'+
+      '<span class="lim">'+(open.length ? NYE_T.limited : NYE_T.allSoldOut)+'</span>';
+    el.classList.toggle('out', !open.length);
+    el.innerHTML = html;
+  }
+
+  function renderNyeTiers(){
+    const early = state.nyePay !== 'normal';
+    $('wizNyeTiers').innerHTML = NYE.order.map(k => {
+      const t = NYE.tiers[k];
+      const pr = t.closed
+        ? '<span class="out">'+(k === 'vip' ? NYE_T.vipSoldOut : NYE_T.soldOut)+'</span>'
+        : '<span class="now">'+fmt(early ? t.ea : t.na)+'</span>'+
+          (early ? '<span class="strike">'+fmt(t.na)+'</span>' : '')+
+          '<span class="per">{{wizard.sec1PerPerson}}</span>';
+      return '<button type="button" class="wiz-nye-tier'+(t.closed ? ' closed' : '')+(state.nyeTier === k ? ' sel' : '')+'"'+
+        ' data-nye-tier="'+k+'"'+(t.closed ? ' disabled' : '')+'>'+
+        '<span class="nm">'+NYE_T.tierName[k]+'</span><span class="sub">'+NYE_T.tierSub[k]+'</span>'+
+        '<span class="pr">'+pr+'</span></button>';
+    }).join('');
+  }
+
+  function renderNyePays(){
+    const t = NYE.tiers[state.nyeTier];
+    const amt = (now, strike) => '<span class="amt">'+fmt(now)+
+      '<span class="per">{{wizard.sec1PerPerson}}</span>'+
+      (strike ? '<span class="strike">'+fmt(strike)+'</span>' : '')+'</span>';
+    $('wizNyePays').innerHTML =
+      '<button type="button" class="wiz-nye-pay'+(state.nyePay === 'early' ? ' sel' : '')+'" data-nye-pay="early">'+
+        '<span class="nm">'+NYE_T.payEarly+'</span>'+
+        (t ? '<span class="off">'+NYE_T.payOff.replace('{off}', nyeOff(t))+'</span>'+amt(t.ea, t.na) : '')+
+        '<span class="ds">'+NYE_T.payEarlyDesc+'</span></button>'+
+      '<button type="button" class="wiz-nye-pay'+(state.nyePay === 'normal' ? ' sel' : '')+'" data-nye-pay="normal">'+
+        '<span class="nm">'+NYE_T.payRequest+'</span>'+
+        (t ? amt(t.na) : '')+
+        '<span class="ds">'+NYE_T.payRequestDesc+'</span></button>';
+  }
+
+  function selectNyeTier(k){
+    if (!NYE.tiers[k] || NYE.tiers[k].closed) return;
+    state.nyeTier = k;
+    $('wizNyeTierWarn').classList.remove('show');
+    $('wizNyeTiers').classList.remove('warn');
+    renderNyeTiers(); renderNyePays(); renderFoot();
+  }
+
+  function selectNyePay(p){
+    state.nyePay = p === 'normal' ? 'normal' : 'early';
+    renderNyeTiers(); renderNyePays(); renderFoot();
+  }
+
+  /* Runs on every date change: swaps the evening-cruise UI for the gala UI and back. */
+  let nyeModeOn = false;
+  function applyNyeMode(){
+    const on = isNye();
+    $('wizPkgRegular').style.display = on ? 'none' : '';
+    $('wizNyeHero').style.display = on ? '' : 'none';
+    $('wizNyeDateNote').style.display = on ? '' : 'none';
+    $('wizStep2Regular').style.display = on ? 'none' : '';
+    $('wizStep2Nye').style.display = on ? '' : 'none';
+    $('wizTrustRegular').style.display = on ? 'none' : '';
+    $('wizTrustNye').style.display = on ? '' : 'none';
+    $('wizStepLbl2').textContent = on ? NYE_T.stepTable : `{{wizard.stepLabel2}}`;
+    $('wizAdultsAge').textContent = on ? NYE_T.adultsAge : `{{wizard.sec1AdultsAge}}`;
+    $('wizKidsAge').textContent = on ? NYE_T.kidsAge : `{{wizard.sec1KidsAge}}`;
+    $('wizKidsCap').textContent = on ? NYE_T.kidsCap : `{{wizard.sec1KidsCap}}`;
+    if (on) $('wizPkgWarn').classList.remove('show');
+    if (on !== nyeModeOn){
+      nyeModeOn = on;
+      // Transfer is a paid add-on on normal evenings but included on the gala
+      // night, so the earlier answer no longer means the same thing — ask again.
+      state.transfer = null;
+      all('[data-extra="transfer"]').forEach(b => b.classList.remove('sel'));
+      $('wizAddressWrap').style.display = 'none';
+      $('wizTransferWarn').classList.remove('show');
+      $('wizNyeTransferWarn').classList.remove('show');
+      if (!on){ state.nyeTier = null; state.nyePay = 'early'; }
+    }
+    if (on){ renderNyeHero(); renderNyeTiers(); renderNyePays(); }
+  }
 
   function calcTotal(){
+    if (isNye()) return calcNyeTotal();
     const std = PRICES.standard, vip = PRICES.vip;
     const pp = state.pkg === 'vip' ? vip : (state.pkg === 'standard' ? std : 0);
     const ppWas = state.pkg === 'vip' ? PRICES.vipWas : (state.pkg === 'standard' ? PRICES.standardWas : 0);
@@ -3120,7 +3412,9 @@ document.querySelectorAll('.flow-stage-next').forEach(btn => {
       $('wizBack').onclick = () => showStep(Math.max(1, state.step - 1));
       $('wizBack').style.visibility = state.step > 1 ? 'visible' : 'hidden';
       $('wizNext').onclick = onNext;
-      if (state.pkg && (state.adults + state.kids + state.babies) > 0){
+      // Gala night: no total until a table tier is chosen (step 2)
+      const priced = isNye() ? !!state.nyeTier : !!state.pkg;
+      if (priced && (state.adults + state.kids + state.babies) > 0){
         priceEl.style.visibility = 'visible';
         $('wizFootTotal').textContent = fmt(t.total);
       } else {
@@ -3204,15 +3498,16 @@ document.querySelectorAll('.flow-stage-next').forEach(btn => {
       renderDrinkSummary();
     }
     if (name === 'transfer'){
-      $('wizTransferWarn').classList.remove('show');
-      $('wizTransferWarn').innerHTML = '{{wizard.sec2TransferWarn}}'; // reset to default text
+      // Gala mode has its own transfer card (and warning slot) on step 2
+      const warn = $(isNye() ? 'wizNyeTransferWarn' : 'wizTransferWarn');
+      warn.classList.remove('show');
+      warn.innerHTML = '{{wizard.sec2TransferWarn}}'; // reset to default text
       $('wizAddressWrap').style.display = val ? 'block' : 'none';
       // Cutoff check: today + ≥18:00 → soft block, switch transfer back to null
       if (val && !isTransferTimeAvailable(state.date)){
         state.transfer = null;
         all('[data-extra="transfer"]').forEach(b => b.classList.remove('sel'));
         $('wizAddressWrap').style.display = 'none';
-        const warn = $('wizTransferWarn');
         warn.innerHTML = `<div class="wiz-zone-block">`+
           `<div class="title">{{wizard.sec2TimeBlockedTitle}}</div>`+
           `<div class="body">{{wizard.sec2TimeBlockedBody}}</div>`+
@@ -3282,11 +3577,29 @@ document.querySelectorAll('.flow-stage-next').forEach(btn => {
   function onNext(){
     if (state.step === 1){
       let ok = true;
-      if (!state.pkg){ $('wizPkgWarn').classList.add('show'); ok = false; } else { $('wizPkgWarn').classList.remove('show'); }
+      if (isNye()){
+        // Gala night: the table tier is chosen on step 2, no evening package needed
+        $('wizPkgWarn').classList.remove('show');
+        if (!nyeOpenTiers().length){
+          ok = false;
+          $('wizNyeHero').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      } else if (!state.pkg){ $('wizPkgWarn').classList.add('show'); ok = false; } else { $('wizPkgWarn').classList.remove('show'); }
       if (!state.date){ $('wizDateWarn').classList.add('show'); ok = false; } else { $('wizDateWarn').classList.remove('show'); }
       if (state.adults < 1){ $('wizAdultsWarn').classList.add('show'); ok = false; } else { $('wizAdultsWarn').classList.remove('show'); }
       if (!ok){ focusFirstError(false); return; }
       showStep(2); return;
+    }
+    if (state.step === 2 && isNye()){
+      let ok = true;
+      if (!state.nyeTier){
+        $('wizNyeTierWarn').classList.add('show');
+        $('wizNyeTiers').classList.add('warn');
+        ok = false;
+      }
+      if (state.transfer === null){ $('wizNyeTransferWarn').classList.add('show'); ok = false; } else { $('wizNyeTransferWarn').classList.remove('show'); }
+      if (!ok){ focusFirstError(false); return; }
+      showStep(3); return;
     }
     if (state.step === 2){
       let ok = true;
@@ -3343,7 +3656,13 @@ document.querySelectorAll('.flow-stage-next').forEach(btn => {
   function updateSummary(){
     if (state.step !== 4) return;
     const t = calcTotal();
-    $('wizSumPkg').textContent = state.pkg === 'vip' ? '{{wizard.jsPkgVipName}}' : '{{wizard.jsPkgStandardName}}';
+    const nye = !!t.nye;
+    $('wizSumPkg').textContent = nye ? NYE_T.title : (state.pkg === 'vip' ? '{{wizard.jsPkgVipName}}' : '{{wizard.jsPkgStandardName}}');
+    // Was/now block: evening discount, or the gala early-booking saving (hidden for a no-deposit request)
+    $('wizCardPrice').style.display = (nye && !t.early) ? 'none' : '';
+    $('wizCardSave').textContent = nye
+      ? NYE_T.saveEarly.replace('{off}', nyeOff(NYE.tiers[state.nyeTier]))
+      : `{{wizard.sec4Saved}}`;
     $('wizCardWas').textContent = fmt(t.wasTotal);
     $('wizCardNow').textContent = fmt(t.total);
     $('wizSumName').textContent = state.name || '—';
@@ -3354,7 +3673,7 @@ document.querySelectorAll('.flow-stage-next').forEach(btn => {
     if (state.kids) gp.push(state.kids+' '+(state.kids===1?'{{wizard.jsGuestKid}}':'{{wizard.jsGuestKids}}'));
     if (state.babies) gp.push(state.babies+' '+(state.babies===1?'{{wizard.jsGuestBaby}}':'{{wizard.jsGuestBabies}}'));
     $('wizSumGuests').textContent = gp.join(' · ') || '—';
-    $('wizSumTransfer').textContent = state.transfer ? '{{wizard.jsTransferHotel}}' : '{{wizard.jsTransferPier}}';
+    $('wizSumTransfer').textContent = state.transfer ? (nye ? NYE_T.transferSum : '{{wizard.jsTransferHotel}}') : '{{wizard.jsTransferPier}}';
     $('wizSumChannel').textContent = state.channel ? (state.channel.charAt(0).toUpperCase()+state.channel.slice(1)) : '—';
     if (state.transfer && state.address){
       $('wizSumAddrRow').style.display = 'flex';
@@ -3362,15 +3681,35 @@ document.querySelectorAll('.flow-stage-next').forEach(btn => {
     } else { $('wizSumAddrRow').style.display = 'none'; }
 
     const extras = [];
-    if (state.drinks.alcohol > 0) extras.push('{{wizard.jsExtraAlcohol}} × '+state.drinks.alcohol);
-    if (state.romantic) extras.push('{{wizard.jsExtraRomantic}}');
+    if (!nye && state.drinks.alcohol > 0) extras.push('{{wizard.jsExtraAlcohol}} × '+state.drinks.alcohol);
+    if (!nye && state.romantic) extras.push('{{wizard.jsExtraRomantic}}');
     if (extras.length){
       $('wizSumExtraRow').style.display = 'flex';
       $('wizSumExtras').textContent = extras.join(' · ');
     } else { $('wizSumExtraRow').style.display = 'none'; }
 
     const lines = [];
-    if (t.pp){
+    const plan = $('wizNyePlan');
+    if (nye){
+      lines.push([NYE_T.tierName[state.nyeTier]+' — '+state.adults+' × '+fmt(t.ua), fmt(t.adultTotal)]);
+      if (state.kids) lines.push([NYE_T.lineChild+' — '+state.kids+' × '+fmt(t.uc), fmt(t.kidTotal)]);
+      if (state.babies) lines.push([state.babies+' {{wizard.jsLineBaby}}', fmt(0)]);
+      if (state.transfer) lines.push([NYE_T.lineTransfer, NYE_T.includedTag]);
+      lines.push([NYE_T.lineOpenBar, NYE_T.includedTag]);
+      // Payment plan: deposit now + balance on board, or a plain request with no amounts
+      plan.innerHTML = t.early
+        ? '<div class="row"><span>'+NYE_T.planDeposit+'</span><b>'+fmt(t.deposit)+'</b></div>'+
+          '<div class="row"><span>'+NYE_T.planBalance+'</span><b>'+fmt(t.balance)+'</b></div>'+
+          '<div class="note">'+NYE_T.planNote+'</div>'
+        : '<div class="row req"><span>'+NYE_T.planRequest+'</span></div>'+
+          '<div class="note">'+NYE_T.planRequestNote+'</div>';
+      plan.style.display = '';
+      $('wizNyeTrust1').textContent = t.early ? NYE_T.trustDeposit : NYE_T.trustRequest;
+    } else {
+      plan.style.display = 'none';
+      plan.innerHTML = '';
+    }
+    if (!nye && t.pp){
       const pkgLbl = state.pkg==='vip'?'{{wizard.jsLineVip}}':'{{wizard.jsLineStandard}}';
       let detail = state.adults+' {{wizard.jsLineAdult}}';
       if (state.kids) detail += ' + '+state.kids+' {{wizard.jsLineKid}}';
@@ -3386,23 +3725,44 @@ document.querySelectorAll('.flow-stage-next').forEach(btn => {
 
   function sendBooking(){
     const t = calcTotal();
-    let msg = '{{wizard.jsMsgHeader}}%0A%0A';
-    msg += '• {{wizard.jsMsgPackage}}: '+(state.pkg==='vip'?'{{wizard.jsLineVip}}':'{{wizard.jsLineStandard}}')+'%0A';
-    msg += '• {{wizard.jsMsgDate}}: '+fmtDate(state.date)+'%0A';
+    const nye = !!t.nye;
+    // Built as plain lines and URL-encoded once at the end, so "%", "&" and "+"
+    // in the text (e.g. "%30 kapora", a hotel name, the dial code) arrive intact.
+    const L = [];
+    L.push(nye ? NYE_T.msgHeader : '{{wizard.jsMsgHeader}}', '');
+    if (nye){
+      // [NYE-<TIER>-<EARLY|NORMAL>] is a language-independent tag: table tier + deposit booking vs. request
+      L.push('• {{wizard.jsMsgPackage}}: '+NYE_T.title+' · '+NYE_T.tierName[state.nyeTier]+' · '+
+        (t.early ? NYE_T.payEarly : NYE_T.payRequest)+
+        ' [NYE-'+state.nyeTier.toUpperCase()+'-'+(t.early ? 'EARLY' : 'NORMAL')+']');
+      L.push('• {{wizard.jsMsgDate}}: '+fmtDate(state.date)+' ('+state.date+')');
+    } else {
+      L.push('• {{wizard.jsMsgPackage}}: '+(state.pkg==='vip'?'{{wizard.jsLineVip}}':'{{wizard.jsLineStandard}}'));
+      L.push('• {{wizard.jsMsgDate}}: '+fmtDate(state.date));
+    }
     const gp = [];
     if (state.adults) gp.push(state.adults+' '+(state.adults===1?'{{wizard.jsMsgAdult}}':'{{wizard.jsMsgAdults}}'));
-    if (state.kids) gp.push(state.kids+' '+(state.kids===1?'{{wizard.jsMsgKid}}':'{{wizard.jsMsgKidsSuffix}}')+' {{wizard.jsMsgKidsRange}}');
+    if (state.kids) gp.push(state.kids+' '+(state.kids===1?'{{wizard.jsMsgKid}}':'{{wizard.jsMsgKidsSuffix}}')+' '+(nye ? NYE_T.msgKidsRange : '{{wizard.jsMsgKidsRange}}'));
     if (state.babies) gp.push(state.babies+' '+(state.babies===1?'{{wizard.jsMsgBaby}}':'{{wizard.jsMsgBabies}}')+' {{wizard.jsMsgBabiesRange}}');
-    msg += '• {{wizard.jsMsgGuests}}: '+gp.join(' + ')+'%0A';
-    if (state.drinks.alcohol > 0) msg += '• {{wizard.jsMsgAlcoholLine}} × '+state.drinks.alcohol+'%0A';
+    L.push('• {{wizard.jsMsgGuests}}: '+gp.join(' + '));
+    if (!nye && state.drinks.alcohol > 0) L.push('• {{wizard.jsMsgAlcoholLine}} × '+state.drinks.alcohol);
     if (state.transfer){
-      msg += '• {{wizard.jsMsgTransferLine}} · '+state.address+(state.room?(' ({{wizard.jsMsgRoom}} '+state.room+')'):'')+'%0A';
-      if (state.lat && state.lon) msg += '  📍 https://maps.google.com/?q='+state.lat+','+state.lon+'%0A';
+      L.push('• '+(nye ? NYE_T.msgTransferLine : '{{wizard.jsMsgTransferLine}}')+' · '+state.address+(state.room?(' ({{wizard.jsMsgRoom}} '+state.room+')'):''));
+      if (state.lat && state.lon) L.push('  📍 https://maps.google.com/?q='+state.lat+','+state.lon);
     }
-    if (state.romantic) msg += '• {{wizard.jsMsgRomanticLine}}%0A';
-    msg += '%0A• {{wizard.jsMsgName}}: '+state.name+'%0A';
-    msg += '• {{wizard.jsMsgPhone}}: +'+state.cc+' '+state.phone+'%0A';
-    msg += '%0A{{wizard.jsMsgTotal}}: '+fmt(t.total);
+    if (!nye && state.romantic) L.push('• {{wizard.jsMsgRomanticLine}}');
+    L.push('', '• {{wizard.jsMsgName}}: '+state.name);
+    L.push('• {{wizard.jsMsgPhone}}: +'+state.cc+' '+state.phone, '');
+    if (nye){
+      L.push(NYE_T.msgTotal+': '+fmt(t.total));
+      // Amounts written with "EUR" (not "€") so this line is never mistaken for the total
+      L.push(t.early
+        ? NYE_T.msgDeposit.replace('{deposit}', num(t.deposit)).replace('{balance}', num(t.balance))
+        : NYE_T.msgRequestLine);
+    } else {
+      L.push('{{wizard.jsMsgTotal}}: '+fmt(t.total));
+    }
+    const msg = encodeURIComponent(L.join('\n'));
     const PHONE = '{{config.contact.whatsapp}}';
     let url;
     if (state.channel === 'telegram'){
@@ -3600,6 +3960,15 @@ document.querySelectorAll('.flow-stage-next').forEach(btn => {
     all('[data-extra]').forEach(b => b.addEventListener('click', () => toggleExtra(b.dataset.extra, +b.dataset.val)));
     all('[data-drink]').forEach(b => b.addEventListener('click', () => changeDrink(b.dataset.drink, +b.dataset.delta)));
     all('.wiz-ch').forEach(b => b.addEventListener('click', () => selectChannel(b.dataset.channel)));
+    // Gala cards are re-rendered on every change, so listen on their containers
+    $('wizNyeTiers').addEventListener('click', e => {
+      const b = e.target.closest('[data-nye-tier]');
+      if (b) selectNyeTier(b.dataset.nyeTier);
+    });
+    $('wizNyePays').addEventListener('click', e => {
+      const b = e.target.closest('[data-nye-pay]');
+      if (b) selectNyePay(b.dataset.nyePay);
+    });
     setupDatePicker();
     $('wizNext').addEventListener('click', onNext);
     $('wizBack').addEventListener('click', () => showStep(Math.max(1, state.step - 1)));
@@ -3669,6 +4038,7 @@ document.querySelectorAll('.flow-stage-next').forEach(btn => {
       lbl.classList.remove('placeholder');
       const warn = document.getElementById('wizDateWarn');
       if (warn) warn.classList.remove('show');
+      applyNyeMode(); // 31 Dec ↔ any other evening
     }
 
     function render(){
@@ -3693,7 +4063,9 @@ document.querySelectorAll('.flow-stage-next').forEach(btn => {
         if (past) cls += ' past';
         if (sel) cls += ' sel';
         if (isEarliest && !sel) cls += ' today';
-        html += '<button type="button" class="'+cls+'" data-iso="'+isoOf(dt)+'"'+(past?' disabled':'')+'>'+d+'</button>';
+        const galaDay = isoOf(dt) === NYE.date;
+        if (galaDay) cls += ' nye';
+        html += '<button type="button" class="'+cls+'" data-iso="'+isoOf(dt)+'"'+(galaDay?' title="'+NYE_T.title+'"':'')+(past?' disabled':'')+'>'+d+'</button>';
       }
       html += '</div>';
       pop.innerHTML = html;

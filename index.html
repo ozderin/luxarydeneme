@@ -769,6 +769,59 @@
   .wiz-view-link{display:inline-flex;align-items:center;gap:6px;font-size:9px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);margin-top:12px;border:0;background:0;padding:0;cursor:pointer}
   .wiz-view-link:hover{color:var(--gold-bright)}
 
+  /* New Year's Eve gala mode (date = config.nye.date) */
+  .wiz-nye-hero{position:relative;border:1px solid var(--gold);background:linear-gradient(180deg,rgba(201,169,97,.1),rgba(15,15,21,.6));box-shadow:0 0 0 1px rgba(201,169,97,.25) inset;padding:18px 18px 16px;display:flex;flex-direction:column;gap:5px;animation:wizFade .3s ease}
+  .wiz-nye-hero .rb{font-size:8px;letter-spacing:.42em;text-transform:uppercase;color:var(--gold-bright);font-family:var(--sans);font-weight:600}
+  .wiz-nye-hero .nm{font-family:var(--serif);font-size:22px;font-weight:600;color:var(--ink);text-transform:uppercase;letter-spacing:.01em;line-height:1.05}
+  .wiz-nye-hero .dt{font-family:var(--script);font-size:22px;color:var(--gold-bright);line-height:1;margin-top:-2px}
+  .wiz-nye-hero .pr{display:flex;align-items:baseline;gap:8px;margin-top:6px;flex-wrap:wrap}
+  .wiz-nye-hero .pr .now{font-size:8px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-soft);line-height:1}
+  .wiz-nye-hero .pr .now b{font-family:var(--serif);font-size:24px;font-weight:600;color:var(--gold);letter-spacing:0;margin:0 2px}
+  .wiz-nye-hero .pr .strike{font-family:var(--serif);font-size:13px;color:var(--ink-soft);text-decoration:line-through;text-decoration-color:rgba(201,169,97,.45)}
+  .wiz-nye-hero .pr .per{font-size:8px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-soft)}
+  .wiz-nye-hero .ds{font-size:11px;color:var(--ink-muted);line-height:1.55;margin-top:4px}
+  .wiz-nye-hero .tm{font-size:10px;color:var(--ink);line-height:1.5;letter-spacing:.02em}
+  .wiz-nye-hero .lim{font-size:10px;color:var(--gold);line-height:1.5;margin-top:2px}
+  .wiz-nye-hero.out .pr{display:none}
+  .wiz-nye-hero.out .lim{color:#e89c9a}
+  .wiz-nye-note{font-size:11px;color:var(--gold-bright);line-height:1.5;margin-top:8px;font-family:var(--sans)}
+  .wiz-cal-day.nye:not(.sel):not(.past){color:var(--gold-bright);font-weight:600;box-shadow:0 0 0 1px var(--gold) inset}
+  .wiz-nye-tiers{display:flex;flex-direction:column;gap:8px}
+  .wiz-nye-tier{display:grid;grid-template-columns:1fr auto;gap:2px 14px;align-items:center;text-align:left;width:100%;border:1px solid var(--line-soft);background:linear-gradient(180deg,rgba(201,169,97,.02),rgba(15,15,21,.55));padding:13px 16px;cursor:pointer;transition:border-color .25s,background .25s}
+  .wiz-nye-tier:hover{border-color:rgba(201,169,97,.55)}
+  .wiz-nye-tier.sel{border-color:var(--gold);background:linear-gradient(180deg,rgba(201,169,97,.08),rgba(15,15,21,.55));box-shadow:0 0 0 1px rgba(201,169,97,.35) inset}
+  .wiz-nye-tier .nm{grid-column:1;font-family:var(--serif);font-size:17px;font-weight:600;color:var(--ink);text-transform:uppercase;letter-spacing:.01em;line-height:1.1}
+  .wiz-nye-tier .sub{grid-column:1;font-size:10px;color:var(--ink-muted);line-height:1.45}
+  .wiz-nye-tier .pr{grid-column:2;grid-row:1 / span 2;display:flex;flex-direction:column;align-items:flex-end;line-height:1;gap:5px}
+  .wiz-nye-tier .pr .now{font-family:var(--serif);font-size:22px;font-weight:600;color:var(--gold)}
+  .wiz-nye-tier .pr .strike{font-family:var(--serif);font-size:12px;color:var(--ink-soft);text-decoration:line-through;text-decoration-color:rgba(201,169,97,.45)}
+  .wiz-nye-tier .pr .per{font-size:7px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-soft)}
+  .wiz-nye-tier .pr .out{font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:#e89c9a;text-align:right;max-width:150px;line-height:1.4}
+  .wiz-nye-tier.closed{opacity:.55;border-style:dashed;cursor:not-allowed}
+  .wiz-nye-tier.closed:hover{border-color:var(--line-soft)}
+  .wiz-nye-tier.closed .nm{text-decoration:line-through;text-decoration-color:rgba(201,169,97,.45)}
+  .wiz-nye-tiers.warn .wiz-nye-tier:not(.closed){border-color:#d77a78}
+  .wiz-nye-pays{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .wiz-nye-pay{display:flex;flex-direction:column;gap:5px;text-align:left;border:1px solid var(--line-soft);background:transparent;padding:13px 14px;cursor:pointer;transition:border-color .25s,background .25s}
+  .wiz-nye-pay:hover{border-color:rgba(201,169,97,.55)}
+  .wiz-nye-pay.sel{border-color:var(--gold);background:rgba(201,169,97,.08);box-shadow:0 0 0 1px rgba(201,169,97,.35) inset}
+  .wiz-nye-pay .nm{font-family:var(--serif);font-size:15px;font-weight:600;color:var(--ink);line-height:1.2}
+  .wiz-nye-pay .off{align-self:flex-start;background:var(--gold);color:var(--bg);font-size:8px;letter-spacing:.2em;text-transform:uppercase;padding:3px 8px;font-weight:600;font-family:var(--sans)}
+  .wiz-nye-pay .amt{font-family:var(--serif);font-size:15px;color:var(--gold);font-weight:600;line-height:1.2}
+  .wiz-nye-pay .amt .strike{font-size:12px;color:var(--ink-soft);text-decoration:line-through;font-weight:400;margin-left:6px}
+  .wiz-nye-pay .amt .per{font-family:var(--sans);font-size:8px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-soft);font-weight:500;margin-left:4px}
+  .wiz-nye-pay .ds{font-size:10px;color:var(--ink-muted);line-height:1.5}
+  .wiz-nye-tag{color:var(--gold);font-weight:600;font-size:10px;font-family:var(--sans);letter-spacing:.2em;text-transform:uppercase}
+  .wiz-nye-plan{margin-top:14px;padding:12px 14px;border:1px dashed rgba(201,169,97,.5);background:rgba(201,169,97,.04);display:flex;flex-direction:column;gap:6px}
+  .wiz-nye-plan .row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:12px;color:var(--ink-muted);font-family:var(--sans)}
+  .wiz-nye-plan .row b{font-family:var(--serif);font-size:17px;color:var(--gold);font-weight:600;white-space:nowrap}
+  .wiz-nye-plan .row.req{color:var(--gold-bright);font-weight:500}
+  .wiz-nye-plan .note{font-size:10px;color:var(--ink-soft);line-height:1.5}
+  @media(max-width:680px){
+    .wiz-nye-pays{grid-template-columns:1fr}
+    .wiz-nye-hero .nm{font-size:20px}
+  }
+
   /* date + inputs */
   .wiz-input{width:100%;background:transparent;border:0;border-bottom:1px solid var(--line-soft);padding:10px 0;font-family:var(--sans);font-size:14px;color:var(--ink);transition:border-color .25s;font-weight:400}
 
@@ -2568,7 +2621,7 @@
       <div class="wiz-progress" id="wizProgress">
         <div class="wiz-node active" data-n="1"><div class="wiz-dot">1</div><div class="wiz-lbl">Package</div></div>
         <div class="wiz-bar"></div>
-        <div class="wiz-node" data-n="2"><div class="wiz-dot">2</div><div class="wiz-lbl">Extras</div></div>
+        <div class="wiz-node" data-n="2"><div class="wiz-dot">2</div><div class="wiz-lbl" id="wizStepLbl2">Extras</div></div>
         <div class="wiz-bar"></div>
         <div class="wiz-node" data-n="3"><div class="wiz-dot">3</div><div class="wiz-lbl">Details</div></div>
         <div class="wiz-bar"></div>
@@ -2584,23 +2637,27 @@
         <div class="wiz-section">
           <span class="wiz-label">Package</span>
           <p id="wizPkgWarn" class="wiz-warn">Please choose a package to continue.</p>
-          <div class="wiz-pkgs">
-            <button type="button" class="wiz-pkg" data-pkg="standard">
-              <span class="nm">Standard <span class="nm-sub">Menu</span></span>
-              <span class="pr"><span class="strike">€38</span><span class="now">€25</span><span class="per">per person</span></span>
-              <span class="ds">Multi-course dinner, soft drinks, Turkish night show.</span>
-            </button>
-            <button type="button" class="wiz-pkg" data-pkg="vip">
-              <span class="badge">Most Popular</span>
-              <span class="nm">VIP <span class="nm-sub">Menu</span></span>
-              <span class="pr"><span class="strike">€100</span><span class="now">€50</span><span class="per">per person</span></span>
-              <span class="ds">Premium meats, near-stage seating, elevated service.</span>
-            </button>
+          <div id="wizPkgRegular">
+            <div class="wiz-pkgs">
+              <button type="button" class="wiz-pkg" data-pkg="standard">
+                <span class="nm">Standard <span class="nm-sub">Menu</span></span>
+                <span class="pr"><span class="strike">€38</span><span class="now">€25</span><span class="per">per person</span></span>
+                <span class="ds">Multi-course dinner, soft drinks, Turkish night show.</span>
+              </button>
+              <button type="button" class="wiz-pkg" data-pkg="vip">
+                <span class="badge">Most Popular</span>
+                <span class="nm">VIP <span class="nm-sub">Menu</span></span>
+                <span class="pr"><span class="strike">€100</span><span class="now">€50</span><span class="per">per person</span></span>
+                <span class="ds">Premium meats, near-stage seating, elevated service.</span>
+              </button>
+            </div>
+            <a class="wiz-view-link" href="#m-packages">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+              Compare full menus
+            </a>
           </div>
-          <a class="wiz-view-link" href="#m-packages">
-            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
-            Compare full menus
-          </a>
+          <!-- New Year's Eve gala card — replaces the evening packages when the gala date is picked (filled by JS) -->
+          <div class="wiz-nye-hero" id="wizNyeHero" style="display:none"></div>
         </div>
 
         <div class="wiz-section">
@@ -2614,6 +2671,7 @@
             <input type="hidden" id="wizDate" value="">
             <div class="wiz-cal-pop" id="wizCalPop" role="dialog" aria-label="Calendar" style="display:none"></div>
           </div>
+          <p class="wiz-nye-note" id="wizNyeDateNote" style="display:none">✦ New Year’s Eve Gala night — you will choose your table on the next step.</p>
         </div>
 
         <div class="wiz-section">
@@ -2621,7 +2679,7 @@
           <p id="wizAdultsWarn" class="wiz-warn">Please add at least one adult.</p>
           <div class="wiz-counters">
             <div class="wiz-counter">
-              <div class="lab">Adult <span class="age">Age 8+</span></div>
+              <div class="lab">Adult <span class="age" id="wizAdultsAge">Age 8+</span></div>
               <div class="cap">Full price</div>
               <div class="ctrl">
                 <button type="button" data-counter="adults" data-delta="-1" aria-label="Decrease adults">−</button>
@@ -2630,8 +2688,8 @@
               </div>
             </div>
             <div class="wiz-counter">
-              <div class="lab">Kids <span class="age">Age 4–7</span></div>
-              <div class="cap">50% off</div>
+              <div class="lab">Kids <span class="age" id="wizKidsAge">Age 4–7</span></div>
+              <div class="cap" id="wizKidsCap">50% off</div>
               <div class="ctrl">
                 <button type="button" data-counter="kids" data-delta="-1" aria-label="Decrease kids">−</button>
                 <span class="val" id="wizKids">0</span>
@@ -2653,6 +2711,7 @@
 
       <!-- STEP 2 — Drinks, Transfer & Optional Add-on -->
       <div class="wiz-step" data-step="2">
+        <div id="wizStep2Regular">
         <div class="wiz-section">
           <span class="wiz-label">Drinks & Transfer</span>
           <p class="wiz-hint" style="margin-top:0;margin-bottom:10px">Both choices are required to continue.</p>
@@ -2709,6 +2768,42 @@
             <div class="tgl-row">
               <button type="button" class="wiz-extra-btn sel" data-extra="romantic" data-val="0">No</button>
               <button type="button" class="wiz-extra-btn" data-extra="romantic" data-val="1">Yes</button>
+            </div>
+          </div>
+        </div>
+        </div><!-- /#wizStep2Regular -->
+
+        <!-- New Year's Eve gala: table tier + booking type; open bar and transfer are included (cards filled by JS) -->
+        <div id="wizStep2Nye" style="display:none">
+          <div class="wiz-section">
+            <span class="wiz-label">Choose your table</span>
+            <p id="wizNyeTierWarn" class="wiz-warn" style="margin:0 0 8px">Please choose a table to continue.</p>
+            <div class="wiz-nye-tiers" id="wizNyeTiers"></div>
+          </div>
+
+          <div class="wiz-section">
+            <span class="wiz-label">How would you like to book?</span>
+            <div class="wiz-nye-pays" id="wizNyePays"></div>
+          </div>
+
+          <div class="wiz-section">
+            <span class="wiz-label">Drinks & Transfer</span>
+            <div class="wiz-extra">
+              <div class="info">
+                <div class="nm">Open bar <span class="wiz-nye-tag">Included</span></div>
+                <div class="ds">Rakı, beer, gin, vodka, wine and champagne, plus soft drinks, all night. No drinks package needed.</div>
+              </div>
+            </div>
+            <div class="wiz-extra">
+              <div class="info">
+                <div class="nm">Hotel transfer <span class="wiz-nye-tag">Included</span></div>
+                <div class="ds">Round-trip hotel transfer is included at no extra charge for hotels inside our transfer zone. Prefer to come on your own? Meet us at Eminönü Pier.</div>
+                <p id="wizNyeTransferWarn" class="wiz-warn">Please choose a pickup option.</p>
+              </div>
+              <div class="tgl-row">
+                <button type="button" class="wiz-extra-btn" data-extra="transfer" data-val="0">Meet at Pier</button>
+                <button type="button" class="wiz-extra-btn" data-extra="transfer" data-val="1">Yes · included</button>
+              </div>
             </div>
           </div>
         </div>
@@ -2810,11 +2905,14 @@
 
             <div class="wiz-price-lines" id="wizPriceLines"></div>
 
-            <div class="wiz-card-price">
+            <div class="wiz-card-price" id="wizCardPrice">
               <span class="strike" id="wizCardWas">€0</span>
               <span class="now" id="wizCardNow">€0</span>
-              <span class="save">Saved 35%</span>
+              <span class="save" id="wizCardSave">Saved 35%</span>
             </div>
+
+            <!-- New Year's Eve gala: deposit / balance plan (filled by JS) -->
+            <div class="wiz-nye-plan" id="wizNyePlan" style="display:none"></div>
           </div>
           <div class="wiz-card-total">
             <span class="lab">Total</span>
@@ -2822,10 +2920,16 @@
           </div>
         </div>
 
-        <div class="wiz-trust">
+        <div class="wiz-trust" id="wizTrustRegular">
           <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>Free cancellation 2hrs</span>
           <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>No prepayment</span>
           <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>Pay on board</span>
+        </div>
+        <!-- Gala night: the evening-cruise promises (free cancellation, no prepayment) do not apply -->
+        <div class="wiz-trust" id="wizTrustNye" style="display:none">
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg><span id="wizNyeTrust1">Table secured with deposit</span></span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>Hotel transfer included</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>Open bar included</span>
         </div>
       </div>
 
@@ -3113,18 +3217,206 @@ document.querySelectorAll('.flow-stage-next').forEach(btn => {
     
   ];
 
+  /* New Year's Eve gala — one night only, with its own table tiers and prices.
+     Everything comes from config.nye; picking NYE.date in the calendar switches
+     the wizard into gala mode (no evening packages, alcohol or romantic add-ons). */
+  const NYE = {
+    date: '2026-12-31',
+    depositPct: 30,
+    order: ['standard', 'private', 'vip'],
+    tiers: {
+      standard: { ea:130, ec:110, na:165, nc:140, closed:false },
+      private:  { ea:155, ec:135, na:195, nc:170, closed:false },
+      vip:      { ea:180, ec:160, na:225, nc:200, closed:false }
+    }
+  };
+  const nyePct = s => s.replace('{pct}', NYE.depositPct);
+  const NYE_T = {
+    ribbon: `2026 ✦ 2027`,
+    stepTable: `Table`,
+    title: `New Year’s Eve Gala`,
+    dateLine: `31 December 2026`,
+    fromFmt: `from {price}`,
+    included: `Gala dinner, open bar, live show, DJ and hotel transfer are all included.`,
+    times: `Boarding from {boarding} · Departure {departure} · Back at the pier {return}`
+      .replace('{boarding}', '19:30')
+      .replace('{departure}', '21:00')
+      .replace('{return}', '01:30–02:00'),
+    limited: `Places are limited — VIP and window-side tables are the first to go.`,
+    adultsAge: `Age 10+`,
+    kidsAge: `Age 4–9`,
+    kidsCap: `Child rate`,
+    soldOut: `Sold out`,
+    vipSoldOut: `VIP and window-side tables are sold out`,
+    allSoldOut: `The New Year’s Eve Gala is sold out. Please choose another evening.`,
+    tierName: {
+      standard: `Standard table`,
+      private: `Private table`,
+      vip: `VIP table`
+    },
+    tierSub: {
+      standard: `Seated together with other guests`,
+      private: `Reserved for your party only`,
+      vip: `Window-side or stage-front, reserved for your party only`
+    },
+    payEarly: nyePct(`Early booking · {pct}% deposit`),
+    payOff: `{off}% off`,
+    payEarlyDesc: `Your table is held for you. The deposit secures your place; it is not refunded if you cancel or do not attend. The balance is paid on board.`,
+    payRequest: `Request without deposit`,
+    payRequestDesc: `No table is held yet. Pay the deposit whenever you are ready and your table is confirmed — at the early price.`,
+    includedTag: `Included`,
+    transferSum: `Hotel pickup and return · included`,
+    lineChild: `Children (4–9)`,
+    lineTransfer: `Hotel transfer`,
+    lineOpenBar: `Open bar and soft drinks`,
+    planDeposit: nyePct(`Deposit {pct}%`),
+    planBalance: `Balance, paid on board`,
+    planNote: `The deposit secures your table; it is not refunded if you cancel or do not attend.`,
+    planRequest: `Request · your table is not reserved yet`,
+    planRequestNote: `Your table is confirmed once the deposit is paid; the early price applies then.`,
+    saveEarly: `Early booking · {off}% off`,
+    trustDeposit: `Table secured with deposit`,
+    trustRequest: `Table confirmed on deposit`,
+    msgHeader: `Luxury Bosphorus Tour — New Year’s Eve Gala`,
+    msgKidsRange: `(4-9)`,
+    msgTransferLine: `Hotel transfer (included)`,
+    msgTotal: `Total`,
+    msgDeposit: nyePct(`Deposit {pct}%: {deposit} EUR · balance {balance} EUR paid on board`),
+    msgRequestLine: `Request without deposit · table not reserved yet, I may pay the deposit later`
+  };
+
   const state = {
     step:1, pkg:null, date:'', adults:0, kids:0, babies:0,
     alcoholOpt:null, drinks:{alcohol:0}, transfer:null, romantic:0,
+    nyeTier:null, nyePay:'early',
     name:'', cc:'', phone:'', address:'', lat:null, lon:null, room:'', channel:''
   };
 
   const $ = id => document.getElementById(id);
   const all = sel => document.querySelectorAll(sel);
 
-  function fmt(v){ return '€'+v }
+  function num(v){ return Number.isInteger(v) ? String(v) : v.toFixed(2) }
+  function fmt(v){ return '€'+num(v) }
+
+  /* ---- New Year's Eve gala mode ---- */
+  const isNye = () => state.date === NYE.date;
+  const nyeOpenTiers = () => NYE.order.filter(k => !NYE.tiers[k].closed);
+  const nyeOff = t => Math.round((1 - t.ea / t.na) * 100);
+
+  function calcNyeTotal(){
+    const t = NYE.tiers[state.nyeTier];
+    const early = state.nyePay !== 'normal';
+    const ua = t ? (early ? t.ea : t.na) : 0;
+    const uc = t ? (early ? t.ec : t.nc) : 0;
+    const adultTotal = ua * state.adults;
+    const kidTotal = uc * state.kids;
+    const total = adultTotal + kidTotal;
+    const wasTotal = t ? (t.na * state.adults + t.nc * state.kids) : 0;
+    const deposit = early ? Math.round(total * NYE.depositPct) / 100 : 0;
+    const balance = Math.round((total - deposit) * 100) / 100;
+    return {
+      nye:true, early, ua, uc, adultTotal, kidTotal, deposit, balance,
+      pkgTotal:total, pkgWasTotal:wasTotal, alcoholTotal:0, transferTotal:0, romanticTotal:0,
+      total, wasTotal, pp:ua, ppWas:(t ? t.na : 0),
+      headcount: state.adults + state.kids + state.babies,
+      transferHeadcount: state.adults + state.kids
+    };
+  }
+
+  function renderNyeHero(){
+    const open = nyeOpenTiers();
+    const el = $('wizNyeHero');
+    let html = '<span class="rb">'+NYE_T.ribbon+'</span>'+
+      '<span class="nm">'+NYE_T.title+'</span>'+
+      '<span class="dt">'+NYE_T.dateLine+'</span>';
+    if (open.length){
+      const low = NYE.tiers[open.reduce((a, k) => NYE.tiers[k].ea < NYE.tiers[a].ea ? k : a, open[0])];
+      html += '<span class="pr"><span class="now">'+NYE_T.fromFmt.replace('{price}', '<b>'+fmt(low.ea)+'</b>')+'</span>'+
+        '<span class="strike">'+fmt(low.na)+'</span><span class="per">per person</span></span>';
+    }
+    html += '<span class="ds">'+NYE_T.included+'</span><span class="tm">'+NYE_T.times+'</span>'+
+      '<span class="lim">'+(open.length ? NYE_T.limited : NYE_T.allSoldOut)+'</span>';
+    el.classList.toggle('out', !open.length);
+    el.innerHTML = html;
+  }
+
+  function renderNyeTiers(){
+    const early = state.nyePay !== 'normal';
+    $('wizNyeTiers').innerHTML = NYE.order.map(k => {
+      const t = NYE.tiers[k];
+      const pr = t.closed
+        ? '<span class="out">'+(k === 'vip' ? NYE_T.vipSoldOut : NYE_T.soldOut)+'</span>'
+        : '<span class="now">'+fmt(early ? t.ea : t.na)+'</span>'+
+          (early ? '<span class="strike">'+fmt(t.na)+'</span>' : '')+
+          '<span class="per">per person</span>';
+      return '<button type="button" class="wiz-nye-tier'+(t.closed ? ' closed' : '')+(state.nyeTier === k ? ' sel' : '')+'"'+
+        ' data-nye-tier="'+k+'"'+(t.closed ? ' disabled' : '')+'>'+
+        '<span class="nm">'+NYE_T.tierName[k]+'</span><span class="sub">'+NYE_T.tierSub[k]+'</span>'+
+        '<span class="pr">'+pr+'</span></button>';
+    }).join('');
+  }
+
+  function renderNyePays(){
+    const t = NYE.tiers[state.nyeTier];
+    const amt = (now, strike) => '<span class="amt">'+fmt(now)+
+      '<span class="per">per person</span>'+
+      (strike ? '<span class="strike">'+fmt(strike)+'</span>' : '')+'</span>';
+    $('wizNyePays').innerHTML =
+      '<button type="button" class="wiz-nye-pay'+(state.nyePay === 'early' ? ' sel' : '')+'" data-nye-pay="early">'+
+        '<span class="nm">'+NYE_T.payEarly+'</span>'+
+        (t ? '<span class="off">'+NYE_T.payOff.replace('{off}', nyeOff(t))+'</span>'+amt(t.ea, t.na) : '')+
+        '<span class="ds">'+NYE_T.payEarlyDesc+'</span></button>'+
+      '<button type="button" class="wiz-nye-pay'+(state.nyePay === 'normal' ? ' sel' : '')+'" data-nye-pay="normal">'+
+        '<span class="nm">'+NYE_T.payRequest+'</span>'+
+        (t ? amt(t.na) : '')+
+        '<span class="ds">'+NYE_T.payRequestDesc+'</span></button>';
+  }
+
+  function selectNyeTier(k){
+    if (!NYE.tiers[k] || NYE.tiers[k].closed) return;
+    state.nyeTier = k;
+    $('wizNyeTierWarn').classList.remove('show');
+    $('wizNyeTiers').classList.remove('warn');
+    renderNyeTiers(); renderNyePays(); renderFoot();
+  }
+
+  function selectNyePay(p){
+    state.nyePay = p === 'normal' ? 'normal' : 'early';
+    renderNyeTiers(); renderNyePays(); renderFoot();
+  }
+
+  /* Runs on every date change: swaps the evening-cruise UI for the gala UI and back. */
+  let nyeModeOn = false;
+  function applyNyeMode(){
+    const on = isNye();
+    $('wizPkgRegular').style.display = on ? 'none' : '';
+    $('wizNyeHero').style.display = on ? '' : 'none';
+    $('wizNyeDateNote').style.display = on ? '' : 'none';
+    $('wizStep2Regular').style.display = on ? 'none' : '';
+    $('wizStep2Nye').style.display = on ? '' : 'none';
+    $('wizTrustRegular').style.display = on ? 'none' : '';
+    $('wizTrustNye').style.display = on ? '' : 'none';
+    $('wizStepLbl2').textContent = on ? NYE_T.stepTable : `Extras`;
+    $('wizAdultsAge').textContent = on ? NYE_T.adultsAge : `Age 8+`;
+    $('wizKidsAge').textContent = on ? NYE_T.kidsAge : `Age 4–7`;
+    $('wizKidsCap').textContent = on ? NYE_T.kidsCap : `50% off`;
+    if (on) $('wizPkgWarn').classList.remove('show');
+    if (on !== nyeModeOn){
+      nyeModeOn = on;
+      // Transfer is a paid add-on on normal evenings but included on the gala
+      // night, so the earlier answer no longer means the same thing — ask again.
+      state.transfer = null;
+      all('[data-extra="transfer"]').forEach(b => b.classList.remove('sel'));
+      $('wizAddressWrap').style.display = 'none';
+      $('wizTransferWarn').classList.remove('show');
+      $('wizNyeTransferWarn').classList.remove('show');
+      if (!on){ state.nyeTier = null; state.nyePay = 'early'; }
+    }
+    if (on){ renderNyeHero(); renderNyeTiers(); renderNyePays(); }
+  }
 
   function calcTotal(){
+    if (isNye()) return calcNyeTotal();
     const std = PRICES.standard, vip = PRICES.vip;
     const pp = state.pkg === 'vip' ? vip : (state.pkg === 'standard' ? std : 0);
     const ppWas = state.pkg === 'vip' ? PRICES.vipWas : (state.pkg === 'standard' ? PRICES.standardWas : 0);
@@ -3195,7 +3487,9 @@ document.querySelectorAll('.flow-stage-next').forEach(btn => {
       $('wizBack').onclick = () => showStep(Math.max(1, state.step - 1));
       $('wizBack').style.visibility = state.step > 1 ? 'visible' : 'hidden';
       $('wizNext').onclick = onNext;
-      if (state.pkg && (state.adults + state.kids + state.babies) > 0){
+      // Gala night: no total until a table tier is chosen (step 2)
+      const priced = isNye() ? !!state.nyeTier : !!state.pkg;
+      if (priced && (state.adults + state.kids + state.babies) > 0){
         priceEl.style.visibility = 'visible';
         $('wizFootTotal').textContent = fmt(t.total);
       } else {
@@ -3279,15 +3573,16 @@ document.querySelectorAll('.flow-stage-next').forEach(btn => {
       renderDrinkSummary();
     }
     if (name === 'transfer'){
-      $('wizTransferWarn').classList.remove('show');
-      $('wizTransferWarn').innerHTML = 'Please choose a pickup option.'; // reset to default text
+      // Gala mode has its own transfer card (and warning slot) on step 2
+      const warn = $(isNye() ? 'wizNyeTransferWarn' : 'wizTransferWarn');
+      warn.classList.remove('show');
+      warn.innerHTML = 'Please choose a pickup option.'; // reset to default text
       $('wizAddressWrap').style.display = val ? 'block' : 'none';
       // Cutoff check: today + ≥18:00 → soft block, switch transfer back to null
       if (val && !isTransferTimeAvailable(state.date)){
         state.transfer = null;
         all('[data-extra="transfer"]').forEach(b => b.classList.remove('sel'));
         $('wizAddressWrap').style.display = 'none';
-        const warn = $('wizTransferWarn');
         warn.innerHTML = `<div class="wiz-zone-block">`+
           `<div class="title">⏰ Today's transfer window closed</div>`+
           `<div class="body">Today's hotel transfer closed at 18:00. You can still join the cruise by reaching Eminönü Pier on your own by 20:30.</div>`+
@@ -3357,11 +3652,29 @@ document.querySelectorAll('.flow-stage-next').forEach(btn => {
   function onNext(){
     if (state.step === 1){
       let ok = true;
-      if (!state.pkg){ $('wizPkgWarn').classList.add('show'); ok = false; } else { $('wizPkgWarn').classList.remove('show'); }
+      if (isNye()){
+        // Gala night: the table tier is chosen on step 2, no evening package needed
+        $('wizPkgWarn').classList.remove('show');
+        if (!nyeOpenTiers().length){
+          ok = false;
+          $('wizNyeHero').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      } else if (!state.pkg){ $('wizPkgWarn').classList.add('show'); ok = false; } else { $('wizPkgWarn').classList.remove('show'); }
       if (!state.date){ $('wizDateWarn').classList.add('show'); ok = false; } else { $('wizDateWarn').classList.remove('show'); }
       if (state.adults < 1){ $('wizAdultsWarn').classList.add('show'); ok = false; } else { $('wizAdultsWarn').classList.remove('show'); }
       if (!ok){ focusFirstError(false); return; }
       showStep(2); return;
+    }
+    if (state.step === 2 && isNye()){
+      let ok = true;
+      if (!state.nyeTier){
+        $('wizNyeTierWarn').classList.add('show');
+        $('wizNyeTiers').classList.add('warn');
+        ok = false;
+      }
+      if (state.transfer === null){ $('wizNyeTransferWarn').classList.add('show'); ok = false; } else { $('wizNyeTransferWarn').classList.remove('show'); }
+      if (!ok){ focusFirstError(false); return; }
+      showStep(3); return;
     }
     if (state.step === 2){
       let ok = true;
@@ -3418,7 +3731,13 @@ document.querySelectorAll('.flow-stage-next').forEach(btn => {
   function updateSummary(){
     if (state.step !== 4) return;
     const t = calcTotal();
-    $('wizSumPkg').textContent = state.pkg === 'vip' ? 'VIP Cruise' : 'Standard Cruise';
+    const nye = !!t.nye;
+    $('wizSumPkg').textContent = nye ? NYE_T.title : (state.pkg === 'vip' ? 'VIP Cruise' : 'Standard Cruise');
+    // Was/now block: evening discount, or the gala early-booking saving (hidden for a no-deposit request)
+    $('wizCardPrice').style.display = (nye && !t.early) ? 'none' : '';
+    $('wizCardSave').textContent = nye
+      ? NYE_T.saveEarly.replace('{off}', nyeOff(NYE.tiers[state.nyeTier]))
+      : `Saved 35%`;
     $('wizCardWas').textContent = fmt(t.wasTotal);
     $('wizCardNow').textContent = fmt(t.total);
     $('wizSumName').textContent = state.name || '—';
@@ -3429,7 +3748,7 @@ document.querySelectorAll('.flow-stage-next').forEach(btn => {
     if (state.kids) gp.push(state.kids+' '+(state.kids===1?'Kid':'Kids'));
     if (state.babies) gp.push(state.babies+' '+(state.babies===1?'Baby':'Babies'));
     $('wizSumGuests').textContent = gp.join(' · ') || '—';
-    $('wizSumTransfer').textContent = state.transfer ? 'Hotel pickup & return' : 'Meeting at pier';
+    $('wizSumTransfer').textContent = state.transfer ? (nye ? NYE_T.transferSum : 'Hotel pickup & return') : 'Meeting at pier';
     $('wizSumChannel').textContent = state.channel ? (state.channel.charAt(0).toUpperCase()+state.channel.slice(1)) : '—';
     if (state.transfer && state.address){
       $('wizSumAddrRow').style.display = 'flex';
@@ -3437,15 +3756,35 @@ document.querySelectorAll('.flow-stage-next').forEach(btn => {
     } else { $('wizSumAddrRow').style.display = 'none'; }
 
     const extras = [];
-    if (state.drinks.alcohol > 0) extras.push('Unlimited alcohol × '+state.drinks.alcohol);
-    if (state.romantic) extras.push('Romantic table');
+    if (!nye && state.drinks.alcohol > 0) extras.push('Unlimited alcohol × '+state.drinks.alcohol);
+    if (!nye && state.romantic) extras.push('Romantic table');
     if (extras.length){
       $('wizSumExtraRow').style.display = 'flex';
       $('wizSumExtras').textContent = extras.join(' · ');
     } else { $('wizSumExtraRow').style.display = 'none'; }
 
     const lines = [];
-    if (t.pp){
+    const plan = $('wizNyePlan');
+    if (nye){
+      lines.push([NYE_T.tierName[state.nyeTier]+' — '+state.adults+' × '+fmt(t.ua), fmt(t.adultTotal)]);
+      if (state.kids) lines.push([NYE_T.lineChild+' — '+state.kids+' × '+fmt(t.uc), fmt(t.kidTotal)]);
+      if (state.babies) lines.push([state.babies+' baby (free)', fmt(0)]);
+      if (state.transfer) lines.push([NYE_T.lineTransfer, NYE_T.includedTag]);
+      lines.push([NYE_T.lineOpenBar, NYE_T.includedTag]);
+      // Payment plan: deposit now + balance on board, or a plain request with no amounts
+      plan.innerHTML = t.early
+        ? '<div class="row"><span>'+NYE_T.planDeposit+'</span><b>'+fmt(t.deposit)+'</b></div>'+
+          '<div class="row"><span>'+NYE_T.planBalance+'</span><b>'+fmt(t.balance)+'</b></div>'+
+          '<div class="note">'+NYE_T.planNote+'</div>'
+        : '<div class="row req"><span>'+NYE_T.planRequest+'</span></div>'+
+          '<div class="note">'+NYE_T.planRequestNote+'</div>';
+      plan.style.display = '';
+      $('wizNyeTrust1').textContent = t.early ? NYE_T.trustDeposit : NYE_T.trustRequest;
+    } else {
+      plan.style.display = 'none';
+      plan.innerHTML = '';
+    }
+    if (!nye && t.pp){
       const pkgLbl = state.pkg==='vip'?'VIP':'Standard';
       let detail = state.adults+' adult';
       if (state.kids) detail += ' + '+state.kids+' kid (50%)';
@@ -3461,23 +3800,44 @@ document.querySelectorAll('.flow-stage-next').forEach(btn => {
 
   function sendBooking(){
     const t = calcTotal();
-    let msg = 'Luxury Bosphorus Tour — Reservation Request%0A%0A';
-    msg += '• Package: '+(state.pkg==='vip'?'VIP':'Standard')+'%0A';
-    msg += '• Date: '+fmtDate(state.date)+'%0A';
+    const nye = !!t.nye;
+    // Built as plain lines and URL-encoded once at the end, so "%", "&" and "+"
+    // in the text (e.g. "%30 kapora", a hotel name, the dial code) arrive intact.
+    const L = [];
+    L.push(nye ? NYE_T.msgHeader : 'Luxury Bosphorus Tour — Reservation Request', '');
+    if (nye){
+      // [NYE-<TIER>-<EARLY|NORMAL>] is a language-independent tag: table tier + deposit booking vs. request
+      L.push('• Package: '+NYE_T.title+' · '+NYE_T.tierName[state.nyeTier]+' · '+
+        (t.early ? NYE_T.payEarly : NYE_T.payRequest)+
+        ' [NYE-'+state.nyeTier.toUpperCase()+'-'+(t.early ? 'EARLY' : 'NORMAL')+']');
+      L.push('• Date: '+fmtDate(state.date)+' ('+state.date+')');
+    } else {
+      L.push('• Package: '+(state.pkg==='vip'?'VIP':'Standard'));
+      L.push('• Date: '+fmtDate(state.date));
+    }
     const gp = [];
     if (state.adults) gp.push(state.adults+' '+(state.adults===1?'adult':'adults'));
-    if (state.kids) gp.push(state.kids+' '+(state.kids===1?'kid':'kids')+' (4-7)');
+    if (state.kids) gp.push(state.kids+' '+(state.kids===1?'kid':'kids')+' '+(nye ? NYE_T.msgKidsRange : '(4-7)'));
     if (state.babies) gp.push(state.babies+' '+(state.babies===1?'baby':'babies')+' (0-3)');
-    msg += '• Guests: '+gp.join(' + ')+'%0A';
-    if (state.drinks.alcohol > 0) msg += '• Unlimited alcohol package × '+state.drinks.alcohol+'%0A';
+    L.push('• Guests: '+gp.join(' + '));
+    if (!nye && state.drinks.alcohol > 0) L.push('• Unlimited alcohol package × '+state.drinks.alcohol);
     if (state.transfer){
-      msg += '• Hotel transfer · '+state.address+(state.room?(' (Room '+state.room+')'):'')+'%0A';
-      if (state.lat && state.lon) msg += '  📍 https://maps.google.com/?q='+state.lat+','+state.lon+'%0A';
+      L.push('• '+(nye ? NYE_T.msgTransferLine : 'Hotel transfer')+' · '+state.address+(state.room?(' (Room '+state.room+')'):''));
+      if (state.lat && state.lon) L.push('  📍 https://maps.google.com/?q='+state.lat+','+state.lon);
     }
-    if (state.romantic) msg += '• Romantic table setup%0A';
-    msg += '%0A• Name: '+state.name+'%0A';
-    msg += '• Phone: +'+state.cc+' '+state.phone+'%0A';
-    msg += '%0AEstimated total: '+fmt(t.total);
+    if (!nye && state.romantic) L.push('• Romantic table setup');
+    L.push('', '• Name: '+state.name);
+    L.push('• Phone: +'+state.cc+' '+state.phone, '');
+    if (nye){
+      L.push(NYE_T.msgTotal+': '+fmt(t.total));
+      // Amounts written with "EUR" (not "€") so this line is never mistaken for the total
+      L.push(t.early
+        ? NYE_T.msgDeposit.replace('{deposit}', num(t.deposit)).replace('{balance}', num(t.balance))
+        : NYE_T.msgRequestLine);
+    } else {
+      L.push('Estimated total: '+fmt(t.total));
+    }
+    const msg = encodeURIComponent(L.join('\n'));
     const PHONE = '905321777115';
     let url;
     if (state.channel === 'telegram'){
@@ -3675,6 +4035,15 @@ document.querySelectorAll('.flow-stage-next').forEach(btn => {
     all('[data-extra]').forEach(b => b.addEventListener('click', () => toggleExtra(b.dataset.extra, +b.dataset.val)));
     all('[data-drink]').forEach(b => b.addEventListener('click', () => changeDrink(b.dataset.drink, +b.dataset.delta)));
     all('.wiz-ch').forEach(b => b.addEventListener('click', () => selectChannel(b.dataset.channel)));
+    // Gala cards are re-rendered on every change, so listen on their containers
+    $('wizNyeTiers').addEventListener('click', e => {
+      const b = e.target.closest('[data-nye-tier]');
+      if (b) selectNyeTier(b.dataset.nyeTier);
+    });
+    $('wizNyePays').addEventListener('click', e => {
+      const b = e.target.closest('[data-nye-pay]');
+      if (b) selectNyePay(b.dataset.nyePay);
+    });
     setupDatePicker();
     $('wizNext').addEventListener('click', onNext);
     $('wizBack').addEventListener('click', () => showStep(Math.max(1, state.step - 1)));
@@ -3744,6 +4113,7 @@ document.querySelectorAll('.flow-stage-next').forEach(btn => {
       lbl.classList.remove('placeholder');
       const warn = document.getElementById('wizDateWarn');
       if (warn) warn.classList.remove('show');
+      applyNyeMode(); // 31 Dec ↔ any other evening
     }
 
     function render(){
@@ -3768,7 +4138,9 @@ document.querySelectorAll('.flow-stage-next').forEach(btn => {
         if (past) cls += ' past';
         if (sel) cls += ' sel';
         if (isEarliest && !sel) cls += ' today';
-        html += '<button type="button" class="'+cls+'" data-iso="'+isoOf(dt)+'"'+(past?' disabled':'')+'>'+d+'</button>';
+        const galaDay = isoOf(dt) === NYE.date;
+        if (galaDay) cls += ' nye';
+        html += '<button type="button" class="'+cls+'" data-iso="'+isoOf(dt)+'"'+(galaDay?' title="'+NYE_T.title+'"':'')+(past?' disabled':'')+'>'+d+'</button>';
       }
       html += '</div>';
       pop.innerHTML = html;
