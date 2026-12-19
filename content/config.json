@@ -58,10 +58,11 @@
     "boarding": "19:30",
     "departure": "21:00",
     "return": "01:30–02:00",
+    "hideClosed": true,
     "tiers": {
-      "standard": { "earlyAdult": 130, "earlyChild": 110, "normalAdult": 165, "normalChild": 140, "closed": false },
-      "private":  { "earlyAdult": 155, "earlyChild": 135, "normalAdult": 195, "normalChild": 170, "closed": false },
-      "vip":      { "earlyAdult": 180, "earlyChild": 160, "normalAdult": 225, "normalChild": 200, "closed": false }
+      "standard": { "earlyAdult": 130, "earlyChild": 110, "normalAdult": 165, "normalChild": 140, "closed": true },
+      "private":  { "earlyAdult": 255, "earlyChild": 235, "normalAdult": 255, "normalChild": 235, "closed": false },
+      "vip":      { "earlyAdult": 180, "earlyChild": 160, "normalAdult": 225, "normalChild": 200, "closed": true }
     }
   }
 }

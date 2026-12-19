@@ -2773,7 +2773,7 @@
         </div>
         </div><!-- /#wizStep2Regular -->
 
-        <!-- New Year's Eve gala: table tier + booking type; open bar and transfer are included (cards filled by JS) -->
+        <!-- New Year's Eve gala: table tier + booking type; open bar is included, hotel transfer is not offered (cards filled by JS) -->
         <div id="wizStep2Nye" style="display:none">
           <div class="wiz-section">
             <span class="wiz-label">{{wizard.nye.tableLabel}}</span>
@@ -2787,22 +2787,11 @@
           </div>
 
           <div class="wiz-section">
-            <span class="wiz-label">{{wizard.sec2DrinksTransferLabel}}</span>
+            <span class="wiz-label">{{wizard.nye.drinksLabel}}</span>
             <div class="wiz-extra">
               <div class="info">
                 <div class="nm">{{wizard.nye.openBarName}} <span class="wiz-nye-tag">{{wizard.nye.includedTag}}</span></div>
                 <div class="ds">{{wizard.nye.openBarDesc}}</div>
-              </div>
-            </div>
-            <div class="wiz-extra">
-              <div class="info">
-                <div class="nm">{{wizard.nye.transferName}} <span class="wiz-nye-tag">{{wizard.nye.includedTag}}</span></div>
-                <div class="ds">{{wizard.nye.transferDesc}}</div>
-                <p id="wizNyeTransferWarn" class="wiz-warn">{{wizard.sec2TransferWarn}}</p>
-              </div>
-              <div class="tgl-row">
-                <button type="button" class="wiz-extra-btn" data-extra="transfer" data-val="0">{{wizard.sec2BtnPier}}</button>
-                <button type="button" class="wiz-extra-btn" data-extra="transfer" data-val="1">{{wizard.nye.transferYes}}</button>
               </div>
             </div>
           </div>
@@ -2897,7 +2886,7 @@
               <div class="wiz-row"><dt>{{wizard.sec4DtPhone}}</dt><dd id="wizSumPhone">—</dd></div>
               <div class="wiz-row"><dt>{{wizard.sec4DtDate}}</dt><dd id="wizSumDate">—</dd></div>
               <div class="wiz-row"><dt>{{wizard.sec4DtGuests}}</dt><dd id="wizSumGuests">—</dd></div>
-              <div class="wiz-row"><dt>{{wizard.sec4DtTransfer}}</dt><dd id="wizSumTransfer">{{wizard.sec4TransferDefault}}</dd></div>
+              <div class="wiz-row" id="wizSumTransferRow"><dt>{{wizard.sec4DtTransfer}}</dt><dd id="wizSumTransfer">{{wizard.sec4TransferDefault}}</dd></div>
               <div class="wiz-row"><dt>{{wizard.sec4DtChannel}}</dt><dd id="wizSumChannel">—</dd></div>
               <div class="wiz-row full" id="wizSumAddrRow" style="display:none"><dt>{{wizard.sec4DtPickup}}</dt><dd id="wizSumAddr">—</dd></div>
               <div class="wiz-row full" id="wizSumExtraRow" style="display:none"><dt>{{wizard.sec4DtSpecial}}</dt><dd id="wizSumExtras">—</dd></div>
@@ -2928,7 +2917,6 @@
         <!-- Gala night: the evening-cruise promises (free cancellation, no prepayment) do not apply -->
         <div class="wiz-trust" id="wizTrustNye" style="display:none">
           <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg><span id="wizNyeTrust1">{{wizard.nye.trustDeposit}}</span></span>
-          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>{{wizard.nye.trustTransfer}}</span>
           <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>{{wizard.nye.trustOpenBar}}</span>
         </div>
       </div>
@@ -3148,6 +3136,7 @@ document.querySelectorAll('.flow-stage-next').forEach(btn => {
   const NYE = {
     date: '{{config.nye.date}}',
     depositPct: {{config.nye.depositPct}},
+    hideClosed: {{config.nye.hideClosed}}, // closed tiers are left out instead of shown as "sold out"
     order: ['standard', 'private', 'vip'],
     tiers: {
       standard: { ea:{{config.nye.tiers.standard.earlyAdult}}, ec:{{config.nye.tiers.standard.earlyChild}}, na:{{config.nye.tiers.standard.normalAdult}}, nc:{{config.nye.tiers.standard.normalChild}}, closed:{{config.nye.tiers.standard.closed}} },
@@ -3190,9 +3179,7 @@ document.querySelectorAll('.flow-stage-next').forEach(btn => {
     payRequest: `{{wizard.nye.payRequest}}`,
     payRequestDesc: `{{wizard.nye.payRequestDesc}}`,
     includedTag: `{{wizard.nye.includedTag}}`,
-    transferSum: `{{wizard.nye.transferSum}}`,
     lineChild: `{{wizard.nye.lineChild}}`,
-    lineTransfer: `{{wizard.nye.lineTransfer}}`,
     lineOpenBar: `{{wizard.nye.lineOpenBar}}`,
     planDeposit: nyePct(`{{wizard.nye.planDeposit}}`),
     planBalance: `{{wizard.nye.planBalance}}`,
@@ -3204,7 +3191,6 @@ document.querySelectorAll('.flow-stage-next').forEach(btn => {
     trustRequest: `{{wizard.nye.trustRequest}}`,
     msgHeader: `{{wizard.nye.msgHeader}}`,
     msgKidsRange: `{{wizard.nye.msgKidsRange}}`,
-    msgTransferLine: `{{wizard.nye.msgTransferLine}}`,
     msgTotal: `{{wizard.nye.msgTotal}}`,
     msgDeposit: nyePct(`{{wizard.nye.msgDeposit}}`),
     msgRequestLine: `{{wizard.nye.msgRequestLine}}`
@@ -3226,7 +3212,7 @@ document.querySelectorAll('.flow-stage-next').forEach(btn => {
   /* ---- New Year's Eve gala mode ---- */
   const isNye = () => state.date === NYE.date;
   const nyeOpenTiers = () => NYE.order.filter(k => !NYE.tiers[k].closed);
-  const nyeOff = t => Math.round((1 - t.ea / t.na) * 100);
+  const nyeOff = t => (t && t.na > t.ea) ? Math.round((1 - t.ea / t.na) * 100) : 0;
 
   function calcNyeTotal(){
     const t = NYE.tiers[state.nyeTier];
@@ -3256,8 +3242,9 @@ document.querySelectorAll('.flow-stage-next').forEach(btn => {
       '<span class="dt">'+NYE_T.dateLine+'</span>';
     if (open.length){
       const low = NYE.tiers[open.reduce((a, k) => NYE.tiers[k].ea < NYE.tiers[a].ea ? k : a, open[0])];
-      html += '<span class="pr"><span class="now">'+NYE_T.fromFmt.replace('{price}', '<b>'+fmt(low.ea)+'</b>')+'</span>'+
-        '<span class="strike">'+fmt(low.na)+'</span><span class="per">{{wizard.sec1PerPerson}}</span></span>';
+      const price = '<b>'+fmt(low.ea)+'</b>';
+      html += '<span class="pr"><span class="now">'+(open.length > 1 ? NYE_T.fromFmt.replace('{price}', price) : price)+'</span>'+
+        (nyeOff(low) ? '<span class="strike">'+fmt(low.na)+'</span>' : '')+'<span class="per">{{wizard.sec1PerPerson}}</span></span>';
     }
     html += '<span class="ds">'+NYE_T.included+'</span><span class="tm">'+NYE_T.times+'</span>'+
       '<span class="lim">'+(open.length ? NYE_T.limited : NYE_T.allSoldOut)+'</span>';
@@ -3267,12 +3254,12 @@ document.querySelectorAll('.flow-stage-next').forEach(btn => {
 
   function renderNyeTiers(){
     const early = state.nyePay !== 'normal';
-    $('wizNyeTiers').innerHTML = NYE.order.map(k => {
+    $('wizNyeTiers').innerHTML = (NYE.hideClosed ? nyeOpenTiers() : NYE.order).map(k => {
       const t = NYE.tiers[k];
       const pr = t.closed
         ? '<span class="out">'+(k === 'vip' ? NYE_T.vipSoldOut : NYE_T.soldOut)+'</span>'
         : '<span class="now">'+fmt(early ? t.ea : t.na)+'</span>'+
-          (early ? '<span class="strike">'+fmt(t.na)+'</span>' : '')+
+          (early && nyeOff(t) ? '<span class="strike">'+fmt(t.na)+'</span>' : '')+
           '<span class="per">{{wizard.sec1PerPerson}}</span>';
       return '<button type="button" class="wiz-nye-tier'+(t.closed ? ' closed' : '')+(state.nyeTier === k ? ' sel' : '')+'"'+
         ' data-nye-tier="'+k+'"'+(t.closed ? ' disabled' : '')+'>'+
@@ -3289,7 +3276,7 @@ document.querySelectorAll('.flow-stage-next').forEach(btn => {
     $('wizNyePays').innerHTML =
       '<button type="button" class="wiz-nye-pay'+(state.nyePay === 'early' ? ' sel' : '')+'" data-nye-pay="early">'+
         '<span class="nm">'+NYE_T.payEarly+'</span>'+
-        (t ? '<span class="off">'+NYE_T.payOff.replace('{off}', nyeOff(t))+'</span>'+amt(t.ea, t.na) : '')+
+        (t ? (nyeOff(t) ? '<span class="off">'+NYE_T.payOff.replace('{off}', nyeOff(t))+'</span>'+amt(t.ea, t.na) : amt(t.ea)) : '')+
         '<span class="ds">'+NYE_T.payEarlyDesc+'</span></button>'+
       '<button type="button" class="wiz-nye-pay'+(state.nyePay === 'normal' ? ' sel' : '')+'" data-nye-pay="normal">'+
         '<span class="nm">'+NYE_T.payRequest+'</span>'+
@@ -3326,18 +3313,23 @@ document.querySelectorAll('.flow-stage-next').forEach(btn => {
     $('wizKidsAge').textContent = on ? NYE_T.kidsAge : `{{wizard.sec1KidsAge}}`;
     $('wizKidsCap').textContent = on ? NYE_T.kidsCap : `{{wizard.sec1KidsCap}}`;
     if (on) $('wizPkgWarn').classList.remove('show');
+    $('wizSumTransferRow').style.display = on ? 'none' : '';
     if (on !== nyeModeOn){
       nyeModeOn = on;
-      // Transfer is a paid add-on on normal evenings but included on the gala
-      // night, so the earlier answer no longer means the same thing — ask again.
-      state.transfer = null;
+      // Hotel transfer is a paid add-on on normal evenings and is not offered on
+      // the gala night (guests come to the pier) — clear any earlier answer.
+      state.transfer = on ? false : null;
       all('[data-extra="transfer"]').forEach(b => b.classList.remove('sel'));
       $('wizAddressWrap').style.display = 'none';
       $('wizTransferWarn').classList.remove('show');
-      $('wizNyeTransferWarn').classList.remove('show');
       if (!on){ state.nyeTier = null; state.nyePay = 'early'; }
     }
-    if (on){ renderNyeHero(); renderNyeTiers(); renderNyePays(); }
+    if (on){
+      const open = nyeOpenTiers();
+      if (open.length === 1) state.nyeTier = open[0];
+      else if (state.nyeTier && NYE.tiers[state.nyeTier].closed) state.nyeTier = null;
+      renderNyeHero(); renderNyeTiers(); renderNyePays();
+    }
   }
 
   function calcTotal(){
@@ -3498,8 +3490,7 @@ document.querySelectorAll('.flow-stage-next').forEach(btn => {
       renderDrinkSummary();
     }
     if (name === 'transfer'){
-      // Gala mode has its own transfer card (and warning slot) on step 2
-      const warn = $(isNye() ? 'wizNyeTransferWarn' : 'wizTransferWarn');
+      const warn = $('wizTransferWarn');
       warn.classList.remove('show');
       warn.innerHTML = '{{wizard.sec2TransferWarn}}'; // reset to default text
       $('wizAddressWrap').style.display = val ? 'block' : 'none';
@@ -3597,7 +3588,6 @@ document.querySelectorAll('.flow-stage-next').forEach(btn => {
         $('wizNyeTiers').classList.add('warn');
         ok = false;
       }
-      if (state.transfer === null){ $('wizNyeTransferWarn').classList.add('show'); ok = false; } else { $('wizNyeTransferWarn').classList.remove('show'); }
       if (!ok){ focusFirstError(false); return; }
       showStep(3); return;
     }
@@ -3659,7 +3649,7 @@ document.querySelectorAll('.flow-stage-next').forEach(btn => {
     const nye = !!t.nye;
     $('wizSumPkg').textContent = nye ? NYE_T.title : (state.pkg === 'vip' ? '{{wizard.jsPkgVipName}}' : '{{wizard.jsPkgStandardName}}');
     // Was/now block: evening discount, or the gala early-booking saving (hidden for a no-deposit request)
-    $('wizCardPrice').style.display = (nye && !t.early) ? 'none' : '';
+    $('wizCardPrice').style.display = (nye && !(t.early && t.wasTotal > t.total)) ? 'none' : '';
     $('wizCardSave').textContent = nye
       ? NYE_T.saveEarly.replace('{off}', nyeOff(NYE.tiers[state.nyeTier]))
       : `{{wizard.sec4Saved}}`;
@@ -3673,7 +3663,7 @@ document.querySelectorAll('.flow-stage-next').forEach(btn => {
     if (state.kids) gp.push(state.kids+' '+(state.kids===1?'{{wizard.jsGuestKid}}':'{{wizard.jsGuestKids}}'));
     if (state.babies) gp.push(state.babies+' '+(state.babies===1?'{{wizard.jsGuestBaby}}':'{{wizard.jsGuestBabies}}'));
     $('wizSumGuests').textContent = gp.join(' · ') || '—';
-    $('wizSumTransfer').textContent = state.transfer ? (nye ? NYE_T.transferSum : '{{wizard.jsTransferHotel}}') : '{{wizard.jsTransferPier}}';
+    $('wizSumTransfer').textContent = state.transfer ? '{{wizard.jsTransferHotel}}' : '{{wizard.jsTransferPier}}';
     $('wizSumChannel').textContent = state.channel ? (state.channel.charAt(0).toUpperCase()+state.channel.slice(1)) : '—';
     if (state.transfer && state.address){
       $('wizSumAddrRow').style.display = 'flex';
@@ -3694,7 +3684,6 @@ document.querySelectorAll('.flow-stage-next').forEach(btn => {
       lines.push([NYE_T.tierName[state.nyeTier]+' — '+state.adults+' × '+fmt(t.ua), fmt(t.adultTotal)]);
       if (state.kids) lines.push([NYE_T.lineChild+' — '+state.kids+' × '+fmt(t.uc), fmt(t.kidTotal)]);
       if (state.babies) lines.push([state.babies+' {{wizard.jsLineBaby}}', fmt(0)]);
-      if (state.transfer) lines.push([NYE_T.lineTransfer, NYE_T.includedTag]);
       lines.push([NYE_T.lineOpenBar, NYE_T.includedTag]);
       // Payment plan: deposit now + balance on board, or a plain request with no amounts
       plan.innerHTML = t.early
@@ -3747,7 +3736,7 @@ document.querySelectorAll('.flow-stage-next').forEach(btn => {
     L.push('• {{wizard.jsMsgGuests}}: '+gp.join(' + '));
     if (!nye && state.drinks.alcohol > 0) L.push('• {{wizard.jsMsgAlcoholLine}} × '+state.drinks.alcohol);
     if (state.transfer){
-      L.push('• '+(nye ? NYE_T.msgTransferLine : '{{wizard.jsMsgTransferLine}}')+' · '+state.address+(state.room?(' ({{wizard.jsMsgRoom}} '+state.room+')'):''));
+      L.push('• {{wizard.jsMsgTransferLine}} · '+state.address+(state.room?(' ({{wizard.jsMsgRoom}} '+state.room+')'):''));
       if (state.lat && state.lon) L.push('  📍 https://maps.google.com/?q='+state.lat+','+state.lon);
     }
     if (!nye && state.romantic) L.push('• {{wizard.jsMsgRomanticLine}}');
